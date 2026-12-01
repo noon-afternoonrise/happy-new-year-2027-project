@@ -347,7 +347,7 @@ function mount(root){
 
 /* ================= สถานะ ================= */
 const KEY='nyq';
-let S={name:'',letter:'',ans:{},orders:{},hide:false,p:1,src:'typed'};
+let S={name:'',letter:'',ans:{},orders:{},hide:false,p:1,src:'typed',pick:-1};
 function save(){try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function loadSaved(){try{const t=sessionStorage.getItem(KEY);if(t){const o=JSON.parse(t);if(o&&typeof o==='object')S=Object.assign(S,o)}}catch(e){}}
 const complete=()=>[3,4,5,6,8].every(k=>S.ans[k]!=null)&&S.letter.trim().length>0;
@@ -586,7 +586,7 @@ enter[10]=()=>{nm.value=S.name||'';nameUI()};
 
 // หน้า 11 จดหมาย
 const lt=$('#lt'),cnt=$('#cnt'),ltgo=$('#ltgo'),ltx=$('#ltx');
-ltx.addEventListener('click',()=>{lt.value='';S.letter='';S.src='typed';markChip(null);letterUI();lt.focus()});
+ltx.addEventListener('click',()=>{lt.value='';S.letter='';S.src='typed';S.pick=-1;markChip(null);letterUI();lt.focus()});
 let lcomp=false;
 function letterUI(){
   const n=glen(lt.value);cnt.textContent=`${n} / ${CFG.LETTER_MAX}`;cnt.classList.toggle('max',n>=CFG.LETTER_MAX);
@@ -607,8 +607,8 @@ lt.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lt.blur
 lt.addEventListener('focus',()=>setTimeout(()=>lt.scrollIntoView({block:'center',behavior:reduced?'auto':'smooth'}),300));
 function markChip(b){$$('.chip',pageEl[11]).forEach(c=>c.classList.toggle('sel',c===b))}
 function setLetter(v,src,b){markChip(b||null);lt.value=gcut(v,CFG.LETTER_MAX);S.src=src;letterUI();lt.focus();const e=lt.value.length;try{lt.setSelectionRange(e,e)}catch(x){}}
-$('#starters').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)setLetter(STARTERS[b.dataset.st],'starter',b)});
-$('#autos').addEventListener('click',e=>{const b=e.target.closest('[data-au]');if(b)setLetter(AUTOS[b.dataset.au],'auto',b)});
+$('#starters').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b){S.pick=-1;setLetter(STARTERS[b.dataset.st],'starter',b)}});
+$('#autos').addEventListener('click',e=>{const b=e.target.closest('[data-au]');if(b){S.pick=+b.dataset.au;setLetter(AUTOS[b.dataset.au],'auto',b)}});
 ltgo.addEventListener('click',()=>{S.letter=lt.value.trim();save();nav(12)});
 enter[11]=()=>{lt.value=S.letter||'';markChip(null);letterUI()};
 
@@ -713,7 +713,7 @@ app.addEventListener('click',e=>{
 });
 $('#again').addEventListener('click',()=>{
   stat('replay');
-  S={name:'',letter:'',ans:{},orders:{},hide:false,p:1,src:'typed'};
+  S={name:'',letter:'',ans:{},orders:{},hide:false,p:1,src:'typed',pick:-1};
   try{sessionStorage.removeItem(KEY)}catch(e){}
   cards=null;cardKey='';sid=null;sent=false;
   history.replaceState({p:1,d:0},'');depth=0;
@@ -961,7 +961,7 @@ function sendStats(){
   sid=sid||(Math.random().toString(36).slice(2)+Date.now().toString(36));
   const r=result();
   post({t:'result',sid,v:1,q:QS.map(q=>GROUPS[S.ans[q.p]]),res:r.g,thank:S.ans[8],
-    nameSkipped:!S.name.trim(),letterSrc:S.src,letterLen:glen(S.letter),hide:!!S.hide});
+    nameSkipped:!S.name.trim(),letterSrc:S.src,letterPick:(S.pick>=0&&AUTOS[S.pick])||'',letterLen:glen(S.letter),hide:!!S.hide});
 }
 function stat(ev){
   if(!statsOn())return;
