@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ปีใหม่ รับคำอวยพรจากแพะกัน</title>
+<meta name="description" content="ชวนบันทึกเรื่องราวตลอดปี 2026 และเติมกำลังใจให้ตัวเอง ก่อนออกเดินทางสู่ปีใหม่">
+<meta name="theme-color" content="#FDF9EC">
+<!-- TODO: ใส่ลิงก์จริงหลัง deploy (ต้องเป็น URL เต็ม https://...) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="ตลอดปีที่ผ่านมาเป็นยังไงบ้าง ?">
+<meta property="og:description" content="ชวนบันทึกเรื่องราวตลอดปี 2026 และเติมกำลังใจให้ตัวเอง ก่อนออกเดินทางสู่ปีใหม่">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap">
+<style>
+:root{
+  --primary:#4D5C92; --on-primary:#fff; --surface:#FDF9EC; --on-surface:#1C1C14;
+  --outline:#6F797A; --outline-v:#BEC8CA; --tertiary:#8E4D30; --on-tert-c:#71361B;
+  --error:#BA1A1A; --fixed-dim:#B6C4FF; --sel:#DCE2FF; --card:#FFFDF5;
+  --font:"Google Sans","Noto Sans Thai","Loma","Tahoma",system-ui,sans-serif;
+  --tile:none;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  font-family:var(--font);font-size:14px;line-height:20px;color:var(--on-surface);
+  background-color:var(--surface);
+  background-image:var(--tile);
+  overflow:hidden;overscroll-behavior:none;
+  -webkit-text-size-adjust:100%;
+}
+body.blue{--surface:#E6EAFB}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+h1,h2{text-wrap:balance}
+#app{position:relative;margin:0 auto;max-width:430px;height:100vh;height:100dvh;overflow:hidden}
+.page{
+  position:absolute;inset:0;display:none;flex-direction:column;align-items:center;
+  padding:max(clamp(16px,7.6vh,64px),env(safe-area-inset-top)) 24px calc(clamp(16px,4.7vh,40px) + env(safe-area-inset-bottom));
+  overflow-y:auto;overflow-x:hidden;will-change:transform;
+}
+.page.on{display:flex}
+.pg{width:100%;max-width:342px;flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 auto}
+.mid{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;gap:24px;padding:clamp(8px,9.5vh,80px) 24px}
+.mid.c{justify-content:center;padding-top:0;padding-bottom:0}
+.mid.w{padding-left:0;padding-right:0;gap:40px}
+.foot{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}
+.g4,.g12,.g16,.g24{width:100%;display:flex;flex-direction:column;align-items:center}
+.g4{gap:4px}.g12{gap:12px}.g16{gap:16px}.g24{gap:24px}
+.bleed{width:342px;max-width:100vw;flex:none}
+.page h1{font-size:20px;line-height:32px;font-weight:700;text-align:center}
+.page h2{font-size:18px;line-height:28px;font-weight:700;text-align:center}
+.page h3{margin:0;font-size:16px;line-height:24px;font-weight:600;text-align:center}
+.page :focus{outline:none}
+.page h1:focus-visible,.page h2:focus-visible{outline:none}
+.sub{font-size:14px;line-height:20px;text-align:center;color:var(--on-surface)}
+.lead{font-size:18px;line-height:28px;font-weight:700;text-align:center}
+.gap8{height:8px}.gap16{height:16px}.gap24{height:24px}.gap32{height:32px}
+
+/* images / placeholders */
+.ph{display:block;width:100%;position:relative;overflow:hidden;
+  border:2px dashed var(--outline-v);background:rgba(190,200,202,.22);color:var(--outline);
+  font-size:12px;line-height:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;border-radius:12px;overflow-wrap:anywhere}
+.ph.has{border:0;background:none;padding:0;border-radius:0;display:block}
+.ph.has img{display:block;width:100%;height:auto}
+.ph.fb{border:0;background:none;font-size:22px;padding:0}
+.ph.has.round,.ph.round{border-radius:50%}
+
+/* buttons (ค่าจาก Figma > Components > Button) */
+.brush::before,.btn.p::before,.btn.s::before,.opt::before,.chip::before,.field::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:8px;
+  background:var(--bg,transparent);border:var(--bw,2px) solid var(--bc,transparent);filter:url(#brush)}
+body.nobrush .btn::before,body.nobrush .opt::before,body.nobrush .chip::before,body.nobrush .field::before{filter:none}
+.btn{font:inherit;font-weight:600;font-size:14px;line-height:20px;min-height:40px;border-radius:8px;padding:8px 4px;position:relative;isolation:isolate;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;border:0;background:none;width:100%;max-width:400px;text-align:center}
+.btn.p{--bg:#4D5C92;--bc:#4D5C92;color:#fff}
+.btn.s{--bg:#FDF9EC;--bc:#354479;color:#354479}
+.btn.p:active{--bg:#04174B;--bc:#04174B}
+.btn.s:active{--bg:#DCE1FF;--bc:#04174B;color:#04174B}
+@media (hover:hover){.btn.p:hover{--bg:#04174B;--bc:#04174B}.btn.s:hover{--bg:#DCE1FF;--bc:#04174B;color:#04174B}}
+.btn.t{color:#4D5C92;width:auto;padding:8px 4px;font-size:12px;line-height:16px;min-height:40px}
+.btn.t span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.btn.t:active{color:#04174B}
+@media (hover:hover){.btn.t:hover{color:#04174B}}
+.btn.p:disabled{--bg:#DAE4E6;--bc:#DAE4E6;color:#fff;cursor:not-allowed}
+.btn.s:disabled{--bg:#FDF9EC;--bc:#DAE4E6;color:#DAE4E6;cursor:not-allowed}
+.btn.t:disabled{color:#DAE4E6;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible,.chk:has(input:focus-visible),a:focus-visible,.x:focus-visible{outline:2px solid var(--on-surface);outline-offset:2px}
+.btn svg{width:20px;height:20px;flex:none}
+.row{display:flex;gap:16px;width:100%}
+.row .btn{flex:1;min-width:0}
+.navrow{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:40px}
+.navrow .btn{width:80px}
+
+/* choices (Figma > Card Choice) */
+.opts{display:flex;flex-direction:column;gap:16px;width:100%}
+.opt{font:inherit;width:100%;min-height:40px;padding:8px 16px;cursor:pointer;position:relative;isolation:isolate;border:0;background:none;
+  --bg:#FDF9EC;--bc:#354479;color:#354479;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:2px;font-size:14px;line-height:20px;border-radius:8px}
+.opt:active,.opt[aria-checked=true]{--bg:#DCE1FF;--bc:#04174B;color:#04174B}
+@media (hover:hover){.opt:hover{--bg:#DCE1FF;--bc:#04174B;color:#04174B}}
+.opt b{display:block;font-weight:600;font-size:14px;line-height:20px}
+.opt span{display:block;font-weight:400;font-size:14px;line-height:20px}
+.tag{display:inline-block;background:#71361B;color:#fff;font-size:12px;line-height:16px;font-weight:600;padding:4px 16px;border-radius:999px}
+
+/* progress (Figma > Stepper: 7 ช่อง ม้าอยู่ช่องปัจจุบัน ธงอยู่ช่องสุดท้าย) */
+.prog{position:relative;width:100%;max-width:342px;height:28px;flex:none;--i:1}
+.prog .steps{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.prog .steps i{height:4px;border-radius:40px;background:#71361B}
+.prog .steps i.a{background:#8E4D30;opacity:.8}
+.prog .steps i.n{background:#8E4D30;opacity:.2}
+.prog .horse{position:absolute;top:0;height:24px;min-width:22px;
+  left:calc((100% - 12px)/7*(var(--i) - 1) + 2px*(var(--i) - 1) + 2px);transition:left .45s cubic-bezier(.3,.7,.3,1)}
+.prog .horse .ph{border:0;background:none;padding:0;font-size:14px;line-height:24px;height:24px;width:auto;display:block}
+.prog .horse .ph.has img{height:24px;width:auto}
+.prog .flag{position:absolute;right:0;top:0;width:13px;height:24px}
+.prog .flag .ph{border:0;background:none;padding:0;height:24px;width:13px;display:block;font-size:0}
+.prog .flag .ph.has img{height:24px;width:auto}
+.prog .flag .ph.fb{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='15' height='24' viewBox='0 0 15 24'><path d='M12 6V24' stroke='%239aa3a6' stroke-width='2'/><path d='M1 0 L13 3 L1 8.5 Z' fill='%23C62828'/></svg>") no-repeat}
+
+/* misc */
+.proj{display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;line-height:16px;font-weight:600;color:var(--outline);text-decoration:none;flex:none;position:relative}
+.proj::after{content:"";position:absolute;inset:-8px -4px}
+.proj .pi{display:inline-flex;align-items:center;gap:2px}
+.proj svg{width:16px;height:16px;flex:none}
+.btn svg,.x svg{fill:currentColor}
+.hoofdeco{width:64px;height:64px;flex:none}
+.hoofdeco .ph{width:64px;min-height:64px;margin:0}
+.pen{position:relative;width:100%;max-width:294px;margin:0 auto}
+.pen .ph{width:100%}
+.pen .pt{position:absolute;left:calc(88/294*100%);top:calc(8/88*100%);width:calc(198/294*100%);height:calc(72/88*100%);display:flex;align-items:center;justify-content:center;text-align:center;font-size:16px;line-height:24px;font-weight:600;overflow:hidden}
+.bubble{position:relative;background:#F7C9D4;border:2px solid var(--on-surface);border-radius:16px;padding:12px 16px;font-size:14px;line-height:22px;text-align:center;font-weight:600;width:100%}
+/* ช่องกรอก / ชิป (Figma > Input, Chip) */
+.field{position:relative;width:100%;height:40px;isolation:isolate;--bg:#fff;--bc:#6F797A;--bw:1px;display:flex;align-items:center;padding:8px}
+.field:focus-within{--bw:2px;--bc:#1A1B21}
+.field input{flex:1;min-width:0;width:100%;font:inherit;font-size:16px;line-height:24px;color:#1A1B21;background:none;border:0;outline:0;padding:0 28px 0 0}
+.field input::placeholder,.field textarea::placeholder{color:#3F484A;opacity:1}
+.x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;background:none;display:none;align-items:center;justify-content:center;cursor:pointer;color:#1A1B21}
+.x.on{display:flex}.x svg{width:20px;height:20px}
+.taw{height:72px;align-items:flex-start}
+.taw .x{top:6px;transform:none}
+.taw textarea{width:100%;height:100%;padding-right:28px !important;font:inherit;font-size:16px;line-height:24px;color:#1A1B21;background:none;border:0;outline:0;resize:none;padding:0 0 12px}
+.cnt{position:absolute;right:3px;bottom:3px;font-size:10px;line-height:12px;color:#1A1B21}
+.cnt.max{color:var(--error)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.chip{font:inherit;font-weight:600;font-size:14px;line-height:20px;height:24px;padding:0 16px;cursor:pointer;position:relative;isolation:isolate;border:0;background:none;display:inline-flex;align-items:center;gap:4px;border-radius:8px;white-space:nowrap;
+  --bg:#fff;--bc:#3E5F90;color:#3E5F90}
+.chip::after{content:"";position:absolute;inset:-5px -2px}
+.chip.a{--bg:#DAE4E6;--bc:#3F484A;color:#3F484A}
+.chip .ck{display:none;width:20px;height:20px;margin-left:-4px}
+.chip.sel,.chip:active{--bg:#D5E3FF;--bc:#244777;color:#244777;padding-left:12px}
+.chip.a.sel,.chip.a:active{--bg:#3F484A;--bc:#3F484A;color:#DAE4E6}
+.chip.sel .ck{display:block}
+.hint{font-size:12px;line-height:16px;color:#40454f;text-align:left;width:100%}
+.stage{position:relative;width:100%;max-width:342px;margin:0 auto}
+.stage>.ph,.stage>.fr{width:100%}
+.fr{position:absolute;inset:0;opacity:0}.fr.on{opacity:1}
+.fr .ph{height:100%}.fr .ph.has{height:auto}
+.stage .base{visibility:hidden;width:100%;pointer-events:none}
+.nm{position:absolute;left:50%;top:var(--ny,60%);transform:translate(-50%,-50%);width:50%;text-align:center;font-weight:700;font-size:18px;line-height:24px;color:var(--on-tert-c);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm small{display:block;font-size:12px;line-height:16px;font-weight:600}
+
+/* clock */
+.clock{position:relative;width:100%;max-width:342px;aspect-ratio:342/240;margin:0 auto}
+.clock .layer{position:absolute;inset:0}
+.faceL{position:absolute;left:calc(138/342*100%);top:calc(19/240*100%);width:calc(160/342*100%);aspect-ratio:1}.faceL .ph{display:block;border:0;background:none;padding:0;width:100%;height:100%}.clock .layer .ph{height:100%}.clock .layer .ph.has{height:auto}
+.hand{position:absolute;aspect-ratio:1;transform-origin:50% 50%;will-change:transform}
+.hand .ph{border:0;background:none;padding:0;position:absolute;inset:0}
+.hand .ph.has img{width:100%;height:100%}
+.hand .bar{position:absolute;background:var(--on-surface);border-radius:2px}
+.hand.hr .bar{width:30%;height:4px;right:50%;top:calc(50% - 2px)}
+.hand.mn .bar{width:4px;height:40%;bottom:50%;left:calc(50% - 2px)}
+.hand.ok .bar{display:none}
+.faceFb{position:absolute;border:4px solid var(--primary);background:var(--card);border-radius:50%;transform:translate(-50%,-50%)}
+.faceFb.ok{display:none}
+@keyframes ccw{to{transform:rotate(-360deg)}}
+.hand.mn{animation:ccw 1s linear infinite}
+.hand.hr{animation:ccw 12s linear infinite}
+
+/* result */
+.page[data-p="14"]{padding-top:max(clamp(16px,4.7vh,40px),env(safe-area-inset-top))}
+.p14{flex:1 1 0;min-height:0}
+.p14 .cardwrap{flex:1;min-height:120px;width:100%;position:relative}
+.cardbox{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);height:100%;max-width:100%;aspect-ratio:1080/1920;background:#fff3;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.18);overflow:hidden;flex:none}
+.cardbox canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .2s}
+.cardbox canvas.off{opacity:0}
+.cardbox .wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--outline)}
+.chk{display:flex;align-items:center;gap:4px;width:100%;max-width:342px;cursor:pointer;font-size:14px;line-height:20px;flex:none}
+.chk input{appearance:none;-webkit-appearance:none;width:24px;height:24px;flex:none;margin:0;border:2px solid var(--primary);border-radius:4px;background:#fff;display:grid;place-content:center;cursor:pointer}
+.chk input:focus,.chk input:focus-visible{outline:none}
+.chk input:checked{background:var(--primary)}
+.chk input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.toast{position:fixed;left:50%;bottom:calc(32px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--on-surface);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.ov{position:fixed;inset:0;z-index:40;background:rgba(28,28,20,.86);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;color:#fff;text-align:center}
+.ov.on{display:flex}
+.ov img{max-height:68vh;max-width:86vw;border-radius:8px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.ov p{font-weight:600;font-size:16px;line-height:24px}
+.ov .btn{width:auto;min-width:140px}
+.err{color:var(--error);font-weight:600;text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.hand{animation:none!important}.prog .h{transition:none}.cardbox canvas{transition:none}}
+@media (max-height:700px){.hoofdeco{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="brush" x="-4%" y="-8%" width="108%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<main id="app" aria-live="off"></main>
+<div class="toast" id="toast" role="status"></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="บันทึกรูปภาพ">
+  <p>กดค้างที่รูป แล้วเลือก “บันทึกรูปภาพ”</p>
+  <img id="ovimg" alt="การ์ดคำอวยพรของคุณ">
+  <button class="btn s" id="ovclose" type="button">ปิด</button>
+</div>
+<noscript><p style="padding:24px;text-align:center">ควิซนี้ต้องเปิด JavaScript ก่อนนะ</p></noscript>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= ตั้งค่า (แก้ตรงนี้ได้) ================= */
+const CFG = {
+  STATS_ENABLED:false,           // เปิดเมื่อตัดสินใจเก็บสถิติแล้ว (ต้องใส่ STATS_URL ด้วย)
+  STATS_URL:'',                  // URL ของ Apps Script / endpoint ที่รับสถิติ
+  SITE_URL:'',                   // ว่าง = ใช้ URL ของหน้านี้ ใส่ลิงก์จริงเมื่อ deploy ถ้าอยากล็อกค่า
+  ANSWER_DELAY:700,              // หน่วงหลังเลือกคำตอบ (ms)  ถ้าเพื่อนกดย้อนแก้บ่อยให้ขยับเป็น 1200
+  PAGE_MS:250,                   // เวลาเลื่อนหน้า
+  ENV_FRAME_MS:500,              // หน้า 12 เวลาต่อเฟรม
+  LOAD_FRAME_MS:500,             // หน้า 13 เวลาต่อเฟรม
+  LOAD_MIN_MS:5500,              // หน้า 13 รออย่างน้อย (เฟรม 5 × 500ms × 2 รอบ + เผื่อ)
+  LOAD_TIMEOUT_MS:12000,         // หน้า 13 รอนานสุดก่อนขึ้นข้อความลองอีกครั้ง
+  HOOF_TILT:{3:0,4:-25,5:0,6:25}, // องศาเอียงของ hoofprint-deco ต่อหน้า (ถ้ามีไฟล์ hoofprint-deco-3..6 จะใช้ไฟล์นั้นและไม่เอียงซ้ำ)
+  NAME_MAX:20, LETTER_MAX:80,
+  CLOCK:{cx:218,cy:99,hand:160,w:342,h:240,minSec:1,hourSec:12}, // จุดหมุนเข็มในเฟรม 342×240 (ปรับตามที่ export)
+  BRUSH:true,                    // เส้นขอบแบบพู่กัน (ปิดได้ถ้ารู้สึกหนัก/เพี้ยน)
+  NAME_Y:'36.4%',                  // ตำแหน่งชื่อบนซองหน้า 13 (แนวตั้ง)
+  CARD:{                         // ขนาดตัวอักษรบนการ์ด (px บนผืน 1080×1920) ตามสเปก Figma
+    proj:14, tag:40, to:28, bless:32, route:24, recap:24
+  }
+};
+const SITE_NAME='คำอวยพรจากแพะ ปี 2027';
+const CAPTION='มาเก็บเรื่องราวดี ๆ และรับพรต้อนรับปีแพะ ได้ที่นี่เลย';
+
+/* ================= เนื้อหา ================= */
+const GROUPS=['fighter','healer','explorer','steady'];
+const CHARS={
+  fighter:{name:'แพะภูเขา',short:'ไม่ยอมแพ้ให้กับทางชัน',long:'ทางชันแค่ไหน เป้หนักเท่าไหร่ ก็ยังไปต่อ',
+    bless:'ขอให้ทุกทางชันที่ต้องก้าวผ่าน กลายเป็นเส้นทางที่คุณเดินได้อย่างมั่นคง ขอให้เป้ที่แบกอยู่เบาลง และมีที่ปลอดภัยให้วางทุกอย่างแล้วพักหายใจบ้างนะ',
+    blessS:'ขอให้ทุกทางชันที่ต้องก้าวผ่าน เป็นเส้นทางที่เดินได้อย่างมั่นคง เป้ที่แบกเบาลง และได้พักหายใจบ้างนะ'},
+  healer:{name:'แพะทุ่งหญ้า',short:'รู้ว่าเมื่อไหร่ควรพัก',long:'พักตรงนี้ก่อนก็ได้ มีทุ่งหญ้ารออยู่เสมอ',
+    bless:'ขอให้มีทุ่งหญ้ากว้าง ๆ ให้คุณได้พักใจ ได้ฟังเสียงตัวเอง กินอิ่ม นอนหลับ และมีความสุขกับเรื่องเล็ก ๆ ในทุกวัน โดยไม่ต้องรีบไปถึงไหน',
+    blessS:'ขอให้มีทุ่งหญ้ากว้าง ๆ ให้ได้พักใจ ฟังเสียงตัวเอง กินอิ่มนอนหลับ และสุขกับเรื่องเล็ก ๆ ในทุกวัน'},
+  explorer:{name:'แพะทะเล',short:'พร้อมออกไปเจอขอบฟ้าใหม่',long:'กล้าออกเรือไปเจอโลกกว้าง ในวันที่ลมกำลังดี',
+    bless:'ขอให้ทุกครั้งที่กล้าออกเรือไปพบสิ่งใหม่ ๆ พาคุณไปเจอโอกาสดี ๆ ที่รออยู่ตรงขอบฟ้า ขอให้การเดินทางครั้งต่อไปเต็มไปด้วยเรื่องน่าตื่นเต้น และน่านน้ำที่กว้างใหญ่กว่าเดิม',
+    blessS:'ขอให้ทุกครั้งที่กล้าออกเรือ พาคุณไปเจอโอกาสดี ๆ ที่รออยู่ตรงขอบฟ้า และน่านน้ำที่กว้างใหญ่กว่าเดิม'},
+  steady:{name:'แพะป่า',short:'มีจังหวะเป็นของตัวเอง',long:'ค่อย ๆ เดินไปตามจังหวะ พร้อมแสงสว่างในแบบของตัวเอง',
+    bless:'ขอให้เส้นทางที่คุณเลือกเดินยังคงมั่นคงและร่มเย็น ขอให้สิ่งดี ๆ ที่ค่อย ๆ สร้างเติบโตอย่างงดงาม และมีแสงสว่างนำทางในทุกวันที่ต้องก้าวต่อไป',
+    blessS:'ขอให้เส้นทางที่คุณเลือกเดินมั่นคงร่มเย็น สิ่งดี ๆ ที่ค่อย ๆ สร้างเติบโตงดงาม และมีแสงนำทางทุกวัน'}
+};
+// ลำดับตัวเลือกในข้อมูล = fighter, healer, explorer, steady
+const QS=[
+ {p:3,tag:'มกราคม - มีนาคม',q:'ต้นปี เปิดปีมาแบบไหนกันนะ ?',o:['ไฟแรง พร้อมลุยตั้งแต่ต้นปี','ยังงง ขอค่อย ๆ ตั้งหลักก่อน','เปิดปีมาก็ออกไปหาอะไรทำที่ไม่เคยทำ','เรื่อย ๆ ตามจังหวะเดิมก็สุขดี'],w:1},
+ {p:4,tag:'เมษายน - มิถุนายน',q:'เข้าสู่กลางปี เป็นยังไงบ้าง ?',o:['เจอโจทย์ยากเต็ม ๆ แต่ยังไหวอยู่','แบตเริ่มหมด ขอชาร์จพลังก่อน','มีเรื่องไม่คาดคิดเข้ามาเปลี่ยนเกม','ทุกอย่างยังนิ่ง ๆ ประคองไปได้เรื่อย ๆ'],w:1},
+ {p:5,tag:'กรกฎาคม - กันยายน',q:'มาถึงครึ่งปีหลัง มีอะไรเปลี่ยนไปบ้าง ?',o:['ฮึบอีกเฮือก แล้วก็ผ่านมันมาได้','เริ่มหันมาใจดีกับตัวเองมากขึ้น','กล้าลองอะไรใหม่ ๆ ที่ไม่เคยลอง','ชีวิตเริ่มเข้าที่เข้าทางแล้ว'],w:1},
+ {p:6,tag:'ตุลาคม - ธันวาคม',q:'ส่งท้ายปี อยากทำอะไรมากที่สุด ?',o:['ปรบมือให้ตัวเองที่ผ่านมาจนถึงวันนี้','วางทุกอย่างแล้วขอนอนยาว ๆ','ใจไปอยู่ปีหน้าแล้ว อยากรู้ว่าข้างหน้ามีอะไรรออยู่','อยู่แบบนี้ต่อไปก็ดีแล้ว อุ่นใจดี'],w:1.5}
+];
+const ROUTE=[ // [ช่วง][กลุ่ม]
+ ['ไฟแรงลุยเลย','ค่อยๆ ตั้งหลัก','ลองของใหม่','จังหวะเดิมสุขดี'],
+ ['โจทย์ยากแต่ไหว','ขอชาร์จพลัง','เจอจุดเปลี่ยน','นิ่งๆ ประคองไป'],
+ ['ฮึบจนผ่านมาได้','ใจดีกับตัวเองขึ้น','กล้าลองทางใหม่','ชีวิตเข้าที่แล้ว'],
+ ['ปรบมือให้ตัวเอง','นอนยาวๆ','ใจไปปีหน้าแล้ว','อุ่นใจแบบนี้ต่อ']
+];
+const THANK=[
+ {t:'การงาน / การเรียน / โปรเจกต์',s:'ขอบคุณที่ตั้งใจและไม่ยอมแพ้ แม้จะมีวันที่ยาก',m:'ขอบคุณที่พยายาม'},
+ {t:'สุขภาพกาย สุขภาพใจ',s:'ขอบคุณที่หันกลับมาดูแลตัวเอง และรู้จักพักเมื่อเหนื่อย',m:'ขอบคุณที่รักตัวเอง'},
+ {t:'การเงินและการใช้ชีวิต',s:'ขอบคุณที่ค่อย ๆ จัดการทุกอย่างและพาตัวเองผ่านมาได้',m:'ขอบคุณที่จัดการชีวิตได้ดี'},
+ {t:'ความสัมพันธ์ และคนรอบข้าง',s:'ขอบคุณที่รักษาคนสำคัญ และกล้าปล่อยมือจากสิ่งที่ไม่ดี',m:'ขอบคุณที่ถนอมความสัมพันธ์'},
+ {t:'ตัวตน และการเติบโต',s:'ขอบคุณที่กล้าลอง กล้าตัดสินใจ และรู้จักตัวเองมากขึ้น',m:'ขอบคุณที่กล้าเติบโต'}
+];
+const STARTERS=['ขอให้','ปีนี้จะ','อย่าลืม','ไม่ว่าจะเกิดอะไรขึ้น','ฉันอยากลอง'];
+const AUTOS=['ขอให้เดินต่อไปอย่างมีความสุขในทุกวัน','ปีนี้จะกล้าพูดว่าไม่ เมื่อไม่ไหว','อย่าลืมดูแลตัวเองด้วยนะ','ไม่ว่าจะเกิดอะไรขึ้น ฉันจะให้โอกาสตัวเองเสมอ','ฉันอยากลองเดินทางคนเดียว'];
+const TRAVELER='นักเดินทาง';
+
+/* ================= ตัวช่วย ================= */
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const GSEG=('Intl' in window&&Intl.Segmenter)?new Intl.Segmenter('th',{granularity:'grapheme'}):null;
+const WSEG=('Intl' in window&&Intl.Segmenter)?new Intl.Segmenter('th',{granularity:'word'}):null;
+const graphemes=s=>GSEG?Array.from(GSEG.segment(s),x=>x.segment):Array.from(s);
+const glen=s=>graphemes(s).length;
+const gcut=(s,n)=>{const g=graphemes(s);return g.length>n?g.slice(0,n).join(''):s};
+const clean=s=>s.replace(/[\r\n\u2028\u2029]+/g,' ');
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+const I={
+ left:'<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.5415 10.8333L8.9165 13.2083C9.08317 13.375 9.16303 13.5694 9.15609 13.7916C9.14914 14.0139 9.06928 14.2083 8.9165 14.375C8.74984 14.5416 8.55192 14.6284 8.32275 14.6354C8.09359 14.6423 7.89567 14.5625 7.729 14.3958L3.9165 10.5833C3.74984 10.4166 3.6665 10.2222 3.6665 9.99997C3.6665 9.77775 3.74984 9.5833 3.9165 9.41664L7.729 5.60414C7.89567 5.43747 8.09359 5.35761 8.32275 5.36455C8.55192 5.3715 8.74984 5.4583 8.9165 5.62497C9.06928 5.79164 9.14914 5.98608 9.15609 6.2083C9.16303 6.43052 9.08317 6.62497 8.9165 6.79164L6.5415 9.16664H15.8332C16.0693 9.16664 16.2672 9.2465 16.4269 9.40622C16.5866 9.56594 16.6665 9.76386 16.6665 9.99997C16.6665 10.2361 16.5866 10.434 16.4269 10.5937C16.2672 10.7534 16.0693 10.8333 15.8332 10.8333H6.5415Z"/></svg>',
+ right:'<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M13.4583 10.8333H4.16659C3.93047 10.8333 3.73256 10.7534 3.57284 10.5937C3.41311 10.434 3.33325 10.2361 3.33325 9.99997C3.33325 9.76386 3.41311 9.56594 3.57284 9.40622C3.73256 9.2465 3.93047 9.16664 4.16659 9.16664H13.4583L11.0833 6.79164C10.9166 6.62497 10.8367 6.43052 10.8437 6.2083C10.8506 5.98608 10.9305 5.79164 11.0833 5.62497C11.2499 5.4583 11.4478 5.3715 11.677 5.36455C11.9062 5.35761 12.1041 5.43747 12.2708 5.60414L16.0833 9.41664C16.1666 9.49997 16.2256 9.59025 16.2603 9.68747C16.2951 9.78469 16.3124 9.88886 16.3124 9.99997C16.3124 10.1111 16.2951 10.2152 16.2603 10.3125C16.2256 10.4097 16.1666 10.5 16.0833 10.5833L12.2708 14.3958C12.1041 14.5625 11.9062 14.6423 11.677 14.6354C11.4478 14.6284 11.2499 14.5416 11.0833 14.375C10.9305 14.2083 10.8506 14.0139 10.8437 13.7916C10.8367 13.5694 10.9166 13.375 11.0833 13.2083L13.4583 10.8333Z"/></svg>',
+ dl:'<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.68742 12.9271C9.5902 12.8924 9.49992 12.8334 9.41659 12.75L6.41659 9.75004C6.24992 9.58337 6.17006 9.38893 6.177 9.16671C6.18395 8.94449 6.26381 8.75004 6.41659 8.58337C6.58325 8.41671 6.78117 8.3299 7.01034 8.32296C7.2395 8.31601 7.43742 8.39587 7.60408 8.56254L9.16658 10.125V4.16671C9.16658 3.9306 9.24645 3.73268 9.40617 3.57296C9.56589 3.41324 9.76381 3.33337 9.99992 3.33337C10.236 3.33337 10.4339 3.41324 10.5937 3.57296C10.7534 3.73268 10.8333 3.9306 10.8333 4.16671V10.125L12.3958 8.56254C12.5624 8.39587 12.7603 8.31601 12.9895 8.32296C13.2187 8.3299 13.4166 8.41671 13.5833 8.58337C13.736 8.75004 13.8159 8.94449 13.8228 9.16671C13.8298 9.38893 13.7499 9.58337 13.5833 9.75004L10.5833 12.75C10.4999 12.8334 10.4096 12.8924 10.3124 12.9271C10.2152 12.9618 10.111 12.9792 9.99992 12.9792C9.88881 12.9792 9.78464 12.9618 9.68742 12.9271ZM4.99992 16.6667C4.54159 16.6667 4.14922 16.5035 3.82284 16.1771C3.49645 15.8507 3.33325 15.4584 3.33325 15V13.3334C3.33325 13.0973 3.41311 12.8993 3.57284 12.7396C3.73256 12.5799 3.93047 12.5 4.16659 12.5C4.4027 12.5 4.60061 12.5799 4.76034 12.7396C4.92006 12.8993 4.99992 13.0973 4.99992 13.3334V15H14.9999V13.3334C14.9999 13.0973 15.0798 12.8993 15.2395 12.7396C15.3992 12.5799 15.5971 12.5 15.8333 12.5C16.0694 12.5 16.2673 12.5799 16.427 12.7396C16.5867 12.8993 16.6666 13.0973 16.6666 13.3334V15C16.6666 15.4584 16.5034 15.8507 16.177 16.1771C15.8506 16.5035 15.4583 16.6667 14.9999 16.6667H4.99992Z"/></svg>',
+ share:'<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M14.1667 18.3333C13.4723 18.3333 12.882 18.0902 12.3959 17.6041C11.9098 17.118 11.6667 16.5277 11.6667 15.8333C11.6667 15.75 11.6876 15.5555 11.7292 15.25L5.87508 11.8333C5.65286 12.0416 5.39591 12.2048 5.10425 12.3229C4.81258 12.4409 4.50008 12.5 4.16675 12.5C3.4723 12.5 2.88203 12.2569 2.39591 11.7708C1.9098 11.2847 1.66675 10.6944 1.66675 9.99996C1.66675 9.30551 1.9098 8.71524 2.39591 8.22913C2.88203 7.74301 3.4723 7.49996 4.16675 7.49996C4.50008 7.49996 4.81258 7.55899 5.10425 7.67704C5.39591 7.7951 5.65286 7.95829 5.87508 8.16663L11.7292 4.74996C11.7015 4.65274 11.6841 4.55899 11.6772 4.46871C11.6702 4.37843 11.6667 4.27774 11.6667 4.16663C11.6667 3.47218 11.9098 2.8819 12.3959 2.39579C12.882 1.90968 13.4723 1.66663 14.1667 1.66663C14.8612 1.66663 15.4515 1.90968 15.9376 2.39579C16.4237 2.8819 16.6667 3.47218 16.6667 4.16663C16.6667 4.86107 16.4237 5.45135 15.9376 5.93746C15.4515 6.42357 14.8612 6.66663 14.1667 6.66663C13.8334 6.66663 13.5209 6.6076 13.2292 6.48954C12.9376 6.37149 12.6806 6.20829 12.4584 5.99996L6.60425 9.41663C6.63203 9.51385 6.64939 9.6076 6.65633 9.69788C6.66328 9.78815 6.66675 9.88885 6.66675 9.99996C6.66675 10.1111 6.66328 10.2118 6.65633 10.302C6.64939 10.3923 6.63203 10.4861 6.60425 10.5833L12.4584 14C12.6806 13.7916 12.9376 13.6284 13.2292 13.5104C13.5209 13.3923 13.8334 13.3333 14.1667 13.3333C14.8612 13.3333 15.4515 13.5763 15.9376 14.0625C16.4237 14.5486 16.6667 15.1388 16.6667 15.8333C16.6667 16.5277 16.4237 17.118 15.9376 17.6041C15.4515 18.0902 14.8612 18.3333 14.1667 18.3333ZM14.1667 16.6666C14.4029 16.6666 14.6008 16.5868 14.7605 16.427C14.9202 16.2673 15.0001 16.0694 15.0001 15.8333C15.0001 15.5972 14.9202 15.3993 14.7605 15.2395C14.6008 15.0798 14.4029 15 14.1667 15C13.9306 15 13.7327 15.0798 13.573 15.2395C13.4133 15.3993 13.3334 15.5972 13.3334 15.8333C13.3334 16.0694 13.4133 16.2673 13.573 16.427C13.7327 16.5868 13.9306 16.6666 14.1667 16.6666ZM4.16675 10.8333C4.40286 10.8333 4.60078 10.7534 4.7605 10.5937C4.92022 10.434 5.00008 10.2361 5.00008 9.99996C5.00008 9.76385 4.92022 9.56593 4.7605 9.40621C4.60078 9.24649 4.40286 9.16663 4.16675 9.16663C3.93064 9.16663 3.73272 9.24649 3.573 9.40621C3.41328 9.56593 3.33341 9.76385 3.33341 9.99996C3.33341 10.2361 3.41328 10.434 3.573 10.5937C3.73272 10.7534 3.93064 10.8333 4.16675 10.8333ZM14.7605 4.76038C14.9202 4.60065 15.0001 4.40274 15.0001 4.16663C15.0001 3.93051 14.9202 3.7326 14.7605 3.57288C14.6008 3.41315 14.4029 3.33329 14.1667 3.33329C13.9306 3.33329 13.7327 3.41315 13.573 3.57288C13.4133 3.7326 13.3334 3.93051 13.3334 4.16663C13.3334 4.40274 13.4133 4.60065 13.573 4.76038C13.7327 4.9201 13.9306 4.99996 14.1667 4.99996C14.4029 4.99996 14.6008 4.9201 14.7605 4.76038Z"/></svg>',
+ refresh:'<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.99992 16.6667C8.13881 16.6667 6.56242 16.0209 5.27075 14.7292C3.97909 13.4375 3.33325 11.8612 3.33325 10C3.33325 8.13893 3.97909 6.56254 5.27075 5.27087C6.56242 3.97921 8.13881 3.33337 9.99992 3.33337C10.9583 3.33337 11.8749 3.53129 12.7499 3.92712C13.6249 4.32296 14.3749 4.88893 14.9999 5.62504V4.16671C14.9999 3.9306 15.0798 3.73268 15.2395 3.57296C15.3992 3.41324 15.5971 3.33337 15.8333 3.33337C16.0694 3.33337 16.2673 3.41324 16.427 3.57296C16.5867 3.73268 16.6666 3.9306 16.6666 4.16671V8.33337C16.6666 8.56949 16.5867 8.7674 16.427 8.92712C16.2673 9.08685 16.0694 9.16671 15.8333 9.16671H11.6666C11.4305 9.16671 11.2326 9.08685 11.0728 8.92712C10.9131 8.7674 10.8333 8.56949 10.8333 8.33337C10.8333 8.09726 10.9131 7.89935 11.0728 7.73962C11.2326 7.5799 11.4305 7.50004 11.6666 7.50004H14.3333C13.8888 6.72226 13.2812 6.11115 12.5103 5.66671C11.7395 5.22226 10.9027 5.00004 9.99992 5.00004C8.61103 5.00004 7.43047 5.48615 6.45825 6.45837C5.48603 7.4306 4.99992 8.61115 4.99992 10C4.99992 11.3889 5.48603 12.5695 6.45825 13.5417C7.43047 14.5139 8.61103 15 9.99992 15C10.9444 15 11.8089 14.7605 12.5937 14.2813C13.3784 13.8021 13.986 13.1598 14.4166 12.3542C14.5277 12.1598 14.6839 12.0243 14.8853 11.948C15.0867 11.8716 15.2916 11.8681 15.4999 11.9375C15.7221 12.007 15.8819 12.1528 15.9791 12.375C16.0763 12.5973 16.0694 12.8056 15.9583 13C15.3888 14.1112 14.5763 15 13.5208 15.6667C12.4652 16.3334 11.2916 16.6667 9.99992 16.6667Z"/></svg>',
+ x:'<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.0001 11.1666L12.4167 13.5833C12.5695 13.7361 12.764 13.8125 13.0001 13.8125C13.2362 13.8125 13.4306 13.7361 13.5834 13.5833C13.7362 13.4305 13.8126 13.2361 13.8126 13C13.8126 12.7638 13.7362 12.5694 13.5834 12.4166L11.1667 9.99996L13.5834 7.58329C13.7362 7.43051 13.8126 7.23607 13.8126 6.99996C13.8126 6.76385 13.7362 6.5694 13.5834 6.41663C13.4306 6.26385 13.2362 6.18746 13.0001 6.18746C12.764 6.18746 12.5695 6.26385 12.4167 6.41663L10.0001 8.83329L7.58341 6.41663C7.43064 6.26385 7.23619 6.18746 7.00008 6.18746C6.76397 6.18746 6.56953 6.26385 6.41675 6.41663C6.26397 6.5694 6.18758 6.76385 6.18758 6.99996C6.18758 7.23607 6.26397 7.43051 6.41675 7.58329L8.83342 9.99996L6.41675 12.4166C6.26397 12.5694 6.18758 12.7638 6.18758 13C6.18758 13.2361 6.26397 13.4305 6.41675 13.5833C6.56953 13.7361 6.76397 13.8125 7.00008 13.8125C7.23619 13.8125 7.43064 13.7361 7.58341 13.5833L10.0001 11.1666ZM10.0001 18.3333C8.8473 18.3333 7.76397 18.1145 6.75008 17.677C5.73619 17.2395 4.85425 16.6458 4.10425 15.8958C3.35425 15.1458 2.7605 14.2638 2.323 13.25C1.8855 12.2361 1.66675 11.1527 1.66675 9.99996C1.66675 8.84718 1.8855 7.76385 2.323 6.74996C2.7605 5.73607 3.35425 4.85413 4.10425 4.10413C4.85425 3.35413 5.73619 2.76038 6.75008 2.32288C7.76397 1.88538 8.8473 1.66663 10.0001 1.66663C11.1529 1.66663 12.2362 1.88538 13.2501 2.32288C14.264 2.76038 15.1459 3.35413 15.8959 4.10413C16.6459 4.85413 17.2397 5.73607 17.6772 6.74996C18.1147 7.76385 18.3334 8.84718 18.3334 9.99996C18.3334 11.1527 18.1147 12.2361 17.6772 13.25C17.2397 14.2638 16.6459 15.1458 15.8959 15.8958C15.1459 16.6458 14.264 17.2395 13.2501 17.677C12.2362 18.1145 11.1529 18.3333 10.0001 18.3333ZM10.0001 16.6666C11.8612 16.6666 13.4376 16.0208 14.7292 14.7291C16.0209 13.4375 16.6667 11.8611 16.6667 9.99996C16.6667 8.13885 16.0209 6.56246 14.7292 5.27079C13.4376 3.97913 11.8612 3.33329 10.0001 3.33329C8.13897 3.33329 6.56258 3.97913 5.27091 5.27079C3.97925 6.56246 3.33341 8.13885 3.33341 9.99996C3.33341 11.8611 3.97925 13.4375 5.27091 14.7291C6.56258 16.0208 8.13897 16.6666 10.0001 16.6666Z"/></svg>',
+ ig:'<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2C12.1727 2 12.4459 2.00886 13.2992 2.04781C14.1505 2.08669 14.732 2.22229 15.2408 2.42002C15.7668 2.62444 16.2127 2.89792 16.6574 3.34255C17.1022 3.78727 17.3765 4.23318 17.5809 4.75917C17.7786 5.26804 17.9133 5.85021 17.9522 6.70175C17.9911 7.55487 18.0009 7.82749 18.0009 10C18.0009 12.1725 17.9911 12.4451 17.9522 13.2983C17.9133 14.1498 17.7786 14.732 17.5809 15.2408C17.3765 15.7668 17.1022 16.2127 16.6574 16.6574C16.2127 17.1021 15.7668 17.3756 15.2408 17.58C14.732 17.7777 14.1505 17.9133 13.2992 17.9522C12.4459 17.9911 12.1727 18 10 18C7.82755 18 7.55504 17.9911 6.70175 17.9522C5.85033 17.9133 5.26898 17.7776 4.76011 17.58C4.23404 17.3755 3.78732 17.1022 3.34255 16.6574C2.89796 16.2128 2.62444 15.7667 2.42002 15.2408C2.22226 14.732 2.08672 14.1498 2.04781 13.2983C2.00892 12.4451 2 12.1725 2 10C2 7.82751 2.00892 7.55485 2.04781 6.70175C2.08672 5.85021 2.22226 5.26804 2.42002 4.75917C2.62444 4.23328 2.89795 3.78719 3.34255 3.34255C3.78732 2.89779 4.23404 2.62447 4.76011 2.42002C5.26897 2.2223 5.85034 2.08666 6.70175 2.04781C7.55504 2.00886 7.82755 2 10 2ZM10 3.44099C7.8641 3.44099 7.61097 3.44937 6.76737 3.48787C5.98762 3.52347 5.56421 3.65398 5.28232 3.76351C4.90885 3.90861 4.64162 4.08169 4.36165 4.36165C4.08182 4.64147 3.90857 4.90813 3.76351 5.28138C3.65395 5.56329 3.52347 5.98734 3.48787 6.76737C3.44938 7.61084 3.44193 7.864 3.44193 10C3.44193 12.136 3.44938 12.3892 3.48787 13.2326C3.52347 14.0127 3.65395 14.4367 3.76351 14.7186C3.90857 15.0919 4.08182 15.3585 4.36165 15.6383C4.64162 15.9184 4.90885 16.0914 5.28232 16.2365C5.56421 16.346 5.98762 16.4766 6.76737 16.5121C7.61087 16.5506 7.86395 16.559 10 16.559C12.1363 16.559 12.3901 16.5506 13.2336 16.5121C14.0133 16.4766 14.4368 16.346 14.7186 16.2365C15.092 16.0914 15.3585 15.9183 15.6383 15.6383C15.9183 15.3585 16.0923 15.092 16.2374 14.7186C16.347 14.4367 16.4766 14.0127 16.5121 13.2326C16.5506 12.3891 16.559 12.136 16.559 10C16.559 7.86398 16.5506 7.61086 16.5121 6.76737C16.4766 5.98734 16.347 5.56329 16.2374 5.28138C16.0923 4.90802 15.9183 4.64154 15.6383 4.36165C15.3585 4.0818 15.092 3.90858 14.7186 3.76351C14.4368 3.65397 14.0133 3.5235 13.2336 3.48787C12.3899 3.44937 12.1362 3.44099 10 3.44099ZM10 5.89171C12.2689 5.89171 14.1083 7.73106 14.1083 10C14.1083 12.2689 12.2689 14.1083 10 14.1083C7.73121 14.1081 5.89172 12.2688 5.89171 10C5.89171 7.73117 7.73121 5.89188 10 5.89171ZM10 7.33365C8.52734 7.33381 7.33365 8.5273 7.33365 10C7.33365 11.4727 8.52734 12.6662 10 12.6664C11.4728 12.6664 12.6673 11.4728 12.6673 10C12.6673 8.52719 11.4728 7.33365 10 7.33365ZM14.2705 4.76948C14.8007 4.76948 15.2305 5.1993 15.2305 5.72952C15.2305 6.2597 14.8007 6.68956 14.2705 6.68956C13.7405 6.68934 13.3105 6.25957 13.3104 5.72952C13.3104 5.19943 13.7405 4.7697 14.2705 4.76948Z"/></svg>',
+ ck:'<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M7.95842 12.625L15.0209 5.5625C15.1876 5.39583 15.382 5.3125 15.6043 5.3125C15.8265 5.3125 16.0209 5.39583 16.1876 5.5625C16.3543 5.72917 16.4376 5.92708 16.4376 6.15625C16.4376 6.38542 16.3543 6.58333 16.1876 6.75L8.54176 14.4167C8.37509 14.5833 8.18065 14.6667 7.95842 14.6667C7.7362 14.6667 7.54176 14.5833 7.37509 14.4167L3.79176 10.8333C3.62509 10.6667 3.54523 10.4688 3.55217 10.2396C3.55912 10.0104 3.64592 9.8125 3.81259 9.64583C3.97926 9.47917 4.17717 9.39583 4.40634 9.39583C4.63551 9.39583 4.83342 9.47917 5.00009 9.64583L7.95842 12.625Z"/></svg>'
+};
+const QPATH={l:'M15.375 6.25L14.1667 8.33333C15.0833 8.33333 15.8681 8.65972 16.5208 9.3125C17.1736 9.96528 17.5 10.75 17.5 11.6667C17.5 12.5833 17.1736 13.3681 16.5208 14.0208C15.8681 14.6736 15.0833 15 14.1667 15C13.25 15 12.4653 14.6736 11.8125 14.0208C11.1597 13.3681 10.8333 12.5833 10.8333 11.6667C10.8333 11.3472 10.8715 11.0521 10.9479 10.7812C11.0243 10.5104 11.1389 10.25 11.2917 10L13.9375 5.41667C14.0069 5.29167 14.1042 5.19097 14.2292 5.11458C14.3542 5.03819 14.4931 5 14.6458 5C14.9653 5 15.2049 5.13889 15.3646 5.41667C15.5243 5.69444 15.5278 5.97222 15.375 6.25ZM7.875 6.25L6.66667 8.33333C7.58333 8.33333 8.36806 8.65972 9.02083 9.3125C9.67361 9.96528 10 10.75 10 11.6667C10 12.5833 9.67361 13.3681 9.02083 14.0208C8.36806 14.6736 7.58333 15 6.66667 15C5.75 15 4.96528 14.6736 4.3125 14.0208C3.65972 13.3681 3.33333 12.5833 3.33333 11.6667C3.33333 11.3472 3.37153 11.0521 3.44792 10.7812C3.5243 10.5104 3.63889 10.25 3.79167 10L6.4375 5.41667C6.50694 5.29167 6.60417 5.19097 6.72917 5.11458C6.85417 5.03819 6.99306 5 7.14583 5C7.46528 5 7.70486 5.13889 7.86458 5.41667C8.02431 5.69444 8.02778 5.97222 7.875 6.25Z',r:'M5.4585 13.75L6.66683 11.6667C5.75016 11.6667 4.96544 11.3403 4.31266 10.6875C3.65989 10.0347 3.3335 9.25 3.3335 8.33333C3.3335 7.41667 3.65989 6.63194 4.31266 5.97917C4.96544 5.32639 5.75016 5 6.66683 5C7.5835 5 8.36822 5.32639 9.021 5.97917C9.67377 6.63194 10.0002 7.41667 10.0002 8.33333C10.0002 8.65278 9.96197 8.94792 9.88558 9.21875C9.80919 9.48958 9.69461 9.75 9.54183 10L6.896 14.5833C6.82655 14.7083 6.72933 14.809 6.60433 14.8854C6.47933 14.9618 6.34044 15 6.18766 15C5.86822 15 5.62864 14.8611 5.46891 14.5833C5.30919 14.3056 5.30572 14.0278 5.4585 13.75ZM12.9585 13.75L14.1668 11.6667C13.2502 11.6667 12.4654 11.3403 11.8127 10.6875C11.1599 10.0347 10.8335 9.25 10.8335 8.33333C10.8335 7.41667 11.1599 6.63194 11.8127 5.97917C12.4654 5.32639 13.2502 5 14.1668 5C15.0835 5 15.8682 5.32639 16.521 5.97917C17.1738 6.63194 17.5002 7.41667 17.5002 8.33333C17.5002 8.65278 17.462 8.94792 17.3856 9.21875C17.3092 9.48958 17.1946 9.75 17.0418 10L14.396 14.5833C14.3266 14.7083 14.2293 14.809 14.1043 14.8854C13.9793 14.9618 13.8404 15 13.6877 15C13.3682 15 13.1286 14.8611 12.9689 14.5833C12.8092 14.3056 12.8057 14.0278 12.9585 13.75Z'};
+const img=(name,w,h,extra)=>`<span class="ph ${extra||''}" data-img="${name}" style="${w?`aspect-ratio:${w}/${h};`:''}"></span>`;
+
+/* ---- โหลดรูป: ลอง .webp .png .jpg .svg ตามลำดับ ถ้าไม่เจอโชว์กล่องเทา ---- */
+const EXTS=['webp','png','jpg','svg'];
+const imgCache=new Map();
+const ALT=n=>n.startsWith('p14-stamp-')?[n,n.slice(4)]:n==='progress-flag'?[n,'flag']:n.startsWith('hoofprint-deco-')?[n,'hoofprint-deco']:[n]; // ชื่อสำรอง (ชื่อใน Figma)
+function loadImg(name){
+  if(imgCache.has(name))return imgCache.get(name);
+  const p=(async()=>{
+    for(const nm of ALT(name))for(const e of EXTS){
+      const im=await new Promise(res=>{const i=new Image();i.decoding='async';i.onload=()=>res(i);i.onerror=()=>res(null);i.src=`assets/${nm}.${e}`});
+      if(im)return im;
+    }
+    return null;
+  })();
+  imgCache.set(name,p);return p;
+}
+function mount(root){
+  $$('[data-img]:not([data-m])',root).forEach(el=>{
+    el.dataset.m='1';const name=el.dataset.img;
+    if(el.dataset.fb){el.classList.add('fb');el.textContent=el.dataset.fb}else el.textContent=name;
+    loadImg(name).then(im=>{
+      if(!im)return;
+      const c=new Image();c.src=im.src;c.alt=el.dataset.alt||'';c.draggable=false;
+      el.textContent='';el.classList.remove('fb');el.classList.add('has');el.style.aspectRatio='';el.appendChild(c);
+      if(name.startsWith('hoofprint-deco-')&&!im.src.includes(name+'.')){const d=CFG.HOOF_TILT[name.slice(15)];if(d)c.style.transform=`rotate(${d}deg)`}
+    });
+  });
+}
+
+/* ================= สถานะ ================= */
+const KEY='nyq';
+let S={name:'',letter:'',ans:{},orders:{},hide:false,p:1,src:'typed'};
+function save(){try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function loadSaved(){try{const t=sessionStorage.getItem(KEY);if(t){const o=JSON.parse(t);if(o&&typeof o==='object')S=Object.assign(S,o)}}catch(e){}}
+const complete=()=>[3,4,5,6,8].every(k=>S.ans[k]!=null)&&S.letter.trim().length>0;
+const playerName=()=>S.name.trim()||TRAVELER;
+function result(){
+  const sc={fighter:0,healer:0,explorer:0,steady:0};
+  QS.forEach((q,i)=>{const g=GROUPS[S.ans[q.p]];if(g)sc[g]+=q.w});
+  let best=GROUPS[0];GROUPS.forEach(g=>{if(sc[g]>sc[best])best=g});
+  return {g:best,sc};
+}
+function routeLabels(){return QS.map((q,i)=>ROUTE[i][S.ans[q.p]]||'')}
+
+/* ================= หน้า ================= */
+const back=(l)=>`<button class="btn t" type="button" data-act="back">${I.left}<span>${l||'ย้อนกลับ'}</span></button>`;
+const proj=`<a class="proj" href="https://instagram.com/at_noon" target="_blank" rel="noopener"><span>Happy New Year Project by</span><span class="pi">${I.ig}<span>@at_noon</span></span></a>`;
+const prog=()=>`<div class="prog" aria-hidden="true"><div class="steps">${'<i></i>'.repeat(7)}</div><span class="horse"><span class="ph" data-img="progress-horse" data-fb="🐎"></span></span><span class="flag"><span class="ph" data-img="progress-flag" data-fb=" "></span></span></div>`;
+const hoof=n=>`<div class="hoofdeco"><span class="ph" data-img="hoofprint-deco-${n}" data-fb=" "></span></div>`;
+const navrow=()=>`<div class="navrow">${back()}<button class="btn t" type="button" data-act="next" hidden><span>ต่อไป</span>${I.right}</button></div>`;
+const shell=(top,mid,foot,o)=>`<div class="pg">${top||''}<div class="mid${o&&o.c?' c':''}${o&&o.w?' w':''}">${mid}</div>${foot?`<div class="foot">${foot}</div>`:''}</div>`;
+const PAGES={};
+PAGES[1]=shell('',`<div class="g16"><h1 tabindex="-1">เดินทางด้วยม้ามาตลอดปี 2026 ถึงเวลาส่งไม้ต่อให้แพะพาไปในปี 2027</h1><div class="bleed">${img('p01-cover',342,160)}</div><p class="sub">ทุกการเดินทางมีเรื่องราวที่น่าบันทึกไว้ ก่อนออกเดินทางครั้งใหม่ มาเริ่มด้วยคำอวยพรดี ๆ กัน</p></div>
+  <button class="btn p" type="button" data-go="2">เริ่มบันทึกการเดินทาง</button>`,proj,{c:1});
+PAGES[2]=shell('',`<h2 tabindex="-1">พร้อมเดินทางย้อนเวลากลับไปดูปี 2026 ของคุณหรือยัง ?</h2>
+  <div class="clock" id="clock">
+    <div class="faceL" id="faceL"><span class="ph" data-img="p02-clock" data-fb=" " style="background:none"></span></div>
+    <div class="hand hr" id="hHr"><i class="bar"></i><span class="ph" data-img="p02-clock-hand-hour" data-fb=" "></span></div>
+    <div class="hand mn" id="hMn"><i class="bar"></i><span class="ph" data-img="p02-clock-hand-minute" data-fb=" "></span></div>
+    <div class="layer" style="z-index:3">${img('p02-horse',342,240)}</div>
+  </div>
+  <button class="btn p" type="button" data-go="3">พร้อมแล้ว ออกเดินทางกัน</button>`,back()+proj,{c:1});
+QS.forEach((q,i)=>{
+  PAGES[q.p]=shell(prog(),`<div class="g12"><span class="tag">${q.tag}</span><h2 tabindex="-1" id="qh${q.p}">${q.q}</h2></div>
+  <div class="opts" role="radiogroup" aria-labelledby="qh${q.p}" data-opts="${q.p}"></div>`,hoof(q.p)+navrow()+proj,{w:1});
+});
+PAGES[7]=shell(prog(),`<div class="g4"><p class="sub">ตลอดปีที่ผ่านมา คุณคงผ่านเรื่องราวมามากมาย</p><h2 tabindex="-1">เดินทางมาถึงตรงนี้ได้ ลองหยุดพัก แล้วขอบคุณตัวเองสักหน่อยไหม</h2></div>
+  <div class="bleed">${img('p07-horse-rest',342,240)}</div>
+  <button class="btn p" type="button" data-go="8">ไปขอบคุณตัวเองกัน</button>`,back()+proj);
+PAGES[8]=shell(prog(),`<h2 tabindex="-1" id="qh8">คุณอยากขอบคุณตัวเองเรื่องอะไรมากที่สุด ?</h2>
+  <div class="opts" role="radiogroup" aria-labelledby="qh8" data-opts="8"></div>`,navrow()+proj,{w:1});
+PAGES[9]=shell(prog(),`<div class="g4"><h2 tabindex="-1">ถึงเวลาส่งต่อการเดินทางให้ปี 2027 แล้ว!</h2><p class="sub">ม้าวิ่งมาถึงตรงนี้แล้ว จากนี้ให้แพะพาเดินต่อ</p></div>
+  <div class="bleed">${img('p09-horse-goat',342,342)}</div>
+  <button class="btn p" type="button" data-go="10">เดินต่อเลย</button>`,back()+proj);
+PAGES[10]=shell('',`<div class="pen">${img('p10-goat-pen',294,88)}<div class="pt" tabindex="-1" id="h10">ก่อนออกเดินทางอีกครั้ง<br>คุณอยากฝากอะไรถึงตัวเอง<br>ในปี 2027 สักหน่อยไหม ?</div></div>
+  <div class="g24" style="align-items:stretch;gap:24px">
+    <div class="g4" style="align-items:stretch"><label for="nm" style="font-size:14px;line-height:20px;font-weight:600;display:block">ฝากข้อความในชื่อ ...</label><p class="sub" style="text-align:left" id="nmh">ชื่อที่คุณต้องการใช้บันทึกความทรงจำและรับคำอวยพร</p></div>
+    <div class="field"><input id="nm" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="พิมพ์ชื่อที่คุณต้องการ" aria-describedby="nmh"><button class="x" id="nmx" type="button" aria-label="ล้างชื่อ">${I.x}</button></div>
+    <div class="g4" style="gap:8px"><button class="btn p" id="nmgo" type="button" disabled>ต่อไป</button><button class="btn t" type="button" data-act="skipname" style="width:100%"><span>ข้ามและบันทึกในชื่อนักเดินทาง</span></button></div>
+  </div>`,back()+proj,{w:0});
+PAGES[11]=shell('',`<h2 tabindex="-1">เขียนข้อความที่อยากฝากถึงตัวเองได้เลย</h2>
+  <div class="g16" style="align-items:stretch">
+  <div class="chips" id="starters">${STARTERS.map((s,i)=>`<button class="chip" type="button" data-st="${i}">${I.ck.replace('<svg','<svg class="ck"')}${s}...</button>`).join('')}</div>
+  <label class="sr" for="lt">ข้อความถึงตัวเองในปี 2027</label>
+  <div class="field taw"><textarea id="lt" placeholder="เช่น ขอให้กล้าเริ่มโปรเจกต์ที่อยากทำ" enterkeyhint="done"></textarea><button class="x" id="ltx" type="button" aria-label="ล้างข้อความ">${I.x}</button><div class="cnt" id="cnt">0 / ${CFG.LETTER_MAX}</div></div>
+  <p class="hint">หากยังไม่รู้จะฝากอะไร เลือกข้อความเหล่านี้ได้นะ</p>
+  <div class="chips" id="autos">${AUTOS.map((s,i)=>`<button class="chip a" type="button" data-au="${i}">${I.ck.replace('<svg','<svg class="ck"')}${s}</button>`).join('')}</div>
+  </div>
+  <button class="btn p" id="ltgo" type="button" disabled>ส่งข้อความนี้ให้ตัวเอง</button>`,back()+proj);
+PAGES[12]=shell('',`<div class="g4"><p class="sub">ส่งข้อความให้ตัวเองเรียบร้อย</p><h3 tabindex="-1">ถึงเวลาที่คุณจะได้รับคำอวยพรดี ๆ กลับไปบ้าง</h3></div>
+  <div class="stage bleed" id="stg12">${[1,2,3,4].map(n=>`<div class="fr">${img('p12-envelope-'+n,342,366)}</div>`).join('')}<div class="base" style="aspect-ratio:342/366"></div></div>
+  <button class="btn p" id="get" type="button" disabled style="max-width:310px;margin-top:-24px">รับคำอวยพร</button>`,back()+proj,{c:1});
+PAGES[13]=shell('',`<h1 class="sr" tabindex="-1" id="h13">กำลังเตรียมคำอวยพรของคุณ</h1>
+  <div class="stage bleed" id="stg13">${[1,2,3,4,5].map(n=>`<div class="fr">${img('p13-goat-envelope-'+n,342,374)}</div>`).join('')}<div class="base" style="aspect-ratio:342/374"></div><div class="nm" id="nm13"><small>ถึง</small><span id="nm13t"></span></div></div>`,'',{c:1});
+PAGES[15]=shell('',`<div class="g16"><h3 tabindex="-1" id="h15">รอม้ากับแพะเดินสักครู่นะ</h3><div class="bleed">${img('p0-try-again',342,240)}</div><p class="sub">หรือ</p>
+  <button class="btn p" id="retry" type="button" style="width:310px;max-width:100%">ลองใหม่อีกครั้ง</button></div>`,proj,{c:1});
+PAGES[14]=`<div class="pg p14" style="gap:16px"><h1 tabindex="-1">สวัสดีปีใหม่ 2027</h1>
+  <div class="cardwrap"><div class="cardbox" id="cardbox"><div class="wait" id="cwait">กำลังสร้างการ์ด...</div></div></div>
+  <label class="chk"><input type="checkbox" id="hide"><span>ซ่อนข้อความในจดหมายถึงตัวเองในปี 2027</span></label>
+  <div class="g4" style="gap:8px"><div class="row"><button class="btn p" id="save" type="button" disabled>${I.dl}<span>บันทึกรูปภาพ</span></button><button class="btn s" id="share" type="button">${I.share}<span>ส่งให้เพื่อน</span></button></div>
+  <button class="btn t" type="button" id="again" style="width:100%">${I.refresh}<span>เล่นอีกรอบ</span></button></div>
+  ${proj}</div>`;
+
+document.body.classList.toggle('nobrush',!CFG.BRUSH);
+const app=$('#app');
+const pageEl={};
+for(let p=1;p<=15;p++){
+  const s=document.createElement('section');s.className='page';s.dataset.p=p;s.innerHTML=PAGES[p];
+  app.appendChild(s);pageEl[p]=s;
+}
+mount(app);
+
+/* ================= พื้นหลังกระดาษ ================= */
+const NOISE="url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .25  0 0 0 .07 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>\")";
+let tilePaper=NOISE,tileBlue=null;
+document.body.style.setProperty('--tile',tilePaper);
+loadImg('bg-paper-tile').then(im=>{if(im){tilePaper=`url("${im.src}")`;applyTile()}});
+loadImg('bg-blue-envelope-tile').then(im=>{if(im){tileBlue=`url("${im.src}")`;applyTile()}});
+function applyTile(){
+  const blue=cur>=12&&tileBlue;
+  document.body.classList.toggle('blue',cur>=12&&!!tileBlue);
+  document.body.style.setProperty('--tile',blue?tileBlue:tilePaper);
+}
+
+/* ================= การนำทาง ================= */
+let cur=0,depth=0,anims=[],timers=[],cameBack=false;
+const prevOf=p=>p===14?11:p===12?11:p===13?12:Math.max(1,p-1);
+let showTok=0;
+function clearAnims(){anims.forEach(a=>{a.onfinish=null;try{a.cancel()}catch(e){}});anims=[]}
+function later(fn,ms){const t=setTimeout(fn,ms);timers.push(t);return t}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+
+function show(p,dir,back){
+  clearAnims();clearTimers();
+  const tok=++showTok;
+  const old=cur?pageEl[cur]:null;
+  if(cur&&leave[cur])leave[cur]();
+  cur=p;S.p=p===15?13:p;save();
+  cameBack=!!back;
+  const el=pageEl[p];
+  // กันหน้าค้าง: ปิดทุกหน้าที่ไม่ใช่หน้าเก่า/ใหม่ และล้าง transform ที่ค้าง
+  Object.values(pageEl).forEach(x=>{if(x!==el&&x!==old)x.classList.remove('on');x.style.transform='';x.style.opacity='';x.style.zIndex=''});
+  Object.values(pageEl).forEach(x=>{const pr=x.querySelector('.prog');if(pr)pr.style.visibility=''});
+  if(old&&old!==el&&!reduced&&dir){const po=old.querySelector('.prog');if(po&&el.querySelector('.prog'))po.style.visibility='hidden'}
+  el.classList.add('on');el.scrollTop=0;
+  if(enter[p])enter[p](!!back);
+  applyTile();
+  const h=$('h1,h2,h3,.bubble,.pt',el);
+  const finish=()=>{if(tok!==showTok)return;if(old&&old!==el)old.classList.remove('on');el.style.transform='';el.style.opacity='';el.style.zIndex='';if(old){old.style.transform='';old.style.opacity='';old.style.zIndex=''}if(h){try{h.focus({preventScroll:true})}catch(e){}}};
+  if(old&&old!==el&&!reduced&&dir==='fade'){
+    old.style.zIndex=1;el.style.zIndex=2;
+    const a1=el.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease',fill:'both'});
+    anims=[a1];a1.onfinish=()=>{try{a1.cancel()}catch(e){}finish()};
+  }else if(old&&old!==el&&!reduced&&dir){
+    const w=app.clientWidth;
+    old.style.zIndex=1;el.style.zIndex=2;
+    const opt={duration:CFG.PAGE_MS,easing:'cubic-bezier(.3,.7,.3,1)',fill:'both'};
+    const a1=el.animate([{transform:`translateX(${dir*w}px)`},{transform:'translateX(0)'}],opt);
+    const a2=old.animate([{transform:'translateX(0)'},{transform:`translateX(${-dir*w*0.35}px)`,opacity:.4}],opt);
+    anims=[a1,a2];
+    a1.onfinish=()=>{try{a1.cancel();a2.cancel()}catch(e){}finish()};
+  }else finish();
+  window.scrollTo(0,0);
+}
+function nav(p,o){
+  o=o||{};
+  if(p>=12&&!complete())p=1;
+  if(anims.length)clearAnims();
+  const mode=o.mode||'push';
+  if(mode==='push'){depth++;history.pushState({p,d:depth},'')}
+  else if(mode==='replace')history.replaceState({p,d:depth},'');
+  show(p,o.dir==null?1:o.dir,!!o.back);
+}
+function goBack(){
+  if(cur===1)return;
+  if(depth>0&&history.state&&history.state.p===cur){history.back();return}
+  nav(prevOf(cur),{mode:'replace',dir:-1,back:true});
+}
+window.addEventListener('popstate',e=>{
+  const st=e.state;
+  if(!st||!st.p){history.replaceState({p:1,d:0},'');depth=0;if(cur!==1)show(1,-1,true);return}
+  depth=st.d||0;
+  let p=st.p;
+  if(p>=12&&!complete())p=1;
+  if(p===cur)return;
+  if(p===12||p===13)p=complete()?14:1;
+  show(p,p>cur?1:-1,p<cur);
+});
+
+/* ================= enter / leave ================= */
+const enter={},leave={};
+function renderOpts(p,isBack){
+  const box=$(`[data-opts="${p}"]`,pageEl[p]);
+  const isThank=p===8,q=QS.find(x=>x.p===p);
+  const n=isThank?THANK.length:q.o.length;
+  if(!S.orders[p]||S.orders[p].length!==n){S.orders[p]=shuffle([...Array(n).keys()]);save()}
+  box.innerHTML='';
+  S.orders[p].forEach(oi=>{
+    const b=document.createElement('button');b.type='button';b.className='opt';b.setAttribute('role','radio');b.dataset.oi=oi;
+    const sel=S.ans[p]===oi;b.setAttribute('aria-checked',sel?'true':'false');
+    if(isThank){const t=document.createElement('b');t.textContent=THANK[oi].t;const s=document.createElement('span');s.textContent=THANK[oi].s;b.append(t,s)}
+    else b.textContent=q.o[oi];
+    box.appendChild(b);
+  });
+  const nx=$('[data-act="next"]',pageEl[p]);
+  nx.hidden=S.ans[p]==null;
+}
+function setProg(p,isBack){
+  const el=$('.prog',pageEl[p]);if(!el)return;
+  const i=p-2;
+  $$('.steps i',el).forEach((b,k)=>{b.className=k<i-1?'':k===i-1?'a':'n'});
+  const h=$('.horse',el);
+  const from=isBackNav?Math.min(7,i+1):Math.max(1,i-1);
+  h.style.transition='none';el.style.setProperty('--i',from);void h.offsetWidth;h.style.transition='';el.style.setProperty('--i',i);
+}
+let isBackNav=false;
+[3,4,5,6,8].forEach(p=>{enter[p]=b=>{isBackNav=b;renderOpts(p,b);setProg(p,b)}});
+[7,9].forEach(p=>{enter[p]=b=>{isBackNav=b;setProg(p,b)}});
+
+// หน้า 2 นาฬิกา
+enter[2]=()=>{
+  const c=CFG.CLOCK,cl=$('#clock');
+  const hs=c.hand/c.w*100;
+  [['hHr',c.hourSec],['hMn',c.minSec]].forEach(([id,sec])=>{
+    const h=$('#'+id);h.style.width=hs+'%';h.style.left=((c.cx-c.hand/2)/c.w*100)+'%';h.style.top=((c.cy-c.hand/2)/c.h*100)+'%';
+    h.style.animationDuration=sec+'s';
+    loadImg(id==='hHr'?'p02-clock-hand-hour':'p02-clock-hand-minute').then(im=>{if(im)h.classList.add('ok')});
+  });
+  
+};
+
+// หน้า 10 ชื่อ
+const nm=$('#nm'),nmx=$('#nmx'),nmgo=$('#nmgo');
+let composing=false;
+function nameUI(){nmx.classList.toggle('on',nm.value.length>0);nmgo.disabled=nm.value.trim().length<1}
+function nameFix(){
+  if(composing)return;
+  let v=clean(nm.value);if(glen(v)>CFG.NAME_MAX)v=gcut(v,CFG.NAME_MAX);
+  if(v!==nm.value)nm.value=v;
+  nameUI();
+}
+nm.addEventListener('compositionstart',()=>composing=true);
+nm.addEventListener('compositionend',()=>{composing=false;nameFix()});
+nm.addEventListener('input',nameFix);
+nm.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!nmgo.disabled)nmgo.click()}});
+nm.addEventListener('focus',()=>setTimeout(()=>nm.scrollIntoView({block:'center',behavior:reduced?'auto':'smooth'}),300));
+nmx.addEventListener('click',()=>{nm.value='';nameUI();nm.focus()});
+nmgo.addEventListener('click',()=>{S.name=nm.value.trim();save();nav(11)});
+enter[10]=()=>{nm.value=S.name||'';nameUI()};
+
+// หน้า 11 จดหมาย
+const lt=$('#lt'),cnt=$('#cnt'),ltgo=$('#ltgo'),ltx=$('#ltx');
+ltx.addEventListener('click',()=>{lt.value='';S.letter='';S.src='typed';markChip(null);letterUI();lt.focus()});
+let lcomp=false;
+function letterUI(){
+  const n=glen(lt.value);cnt.textContent=`${n} / ${CFG.LETTER_MAX}`;cnt.classList.toggle('max',n>=CFG.LETTER_MAX);
+  ltgo.disabled=lt.value.trim().length<1;
+  ltx.classList.toggle('on',lt.value.length>0);
+}
+function letterFix(user){
+  if(lcomp)return;
+  let v=clean(lt.value);if(glen(v)>CFG.LETTER_MAX)v=gcut(v,CFG.LETTER_MAX);
+  if(v!==lt.value)lt.value=v;
+  if(user){S.src='typed'}
+  letterUI();
+}
+lt.addEventListener('compositionstart',()=>lcomp=true);
+lt.addEventListener('compositionend',()=>{lcomp=false;letterFix(true)});
+lt.addEventListener('input',()=>letterFix(true));
+lt.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lt.blur()}});
+lt.addEventListener('focus',()=>setTimeout(()=>lt.scrollIntoView({block:'center',behavior:reduced?'auto':'smooth'}),300));
+function markChip(b){$$('.chip',pageEl[11]).forEach(c=>c.classList.toggle('sel',c===b))}
+function setLetter(v,src,b){markChip(b||null);lt.value=gcut(v,CFG.LETTER_MAX);S.src=src;letterUI();lt.focus();const e=lt.value.length;try{lt.setSelectionRange(e,e)}catch(x){}}
+$('#starters').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)setLetter(STARTERS[b.dataset.st],'starter',b)});
+$('#autos').addEventListener('click',e=>{const b=e.target.closest('[data-au]');if(b)setLetter(AUTOS[b.dataset.au],'auto',b)});
+ltgo.addEventListener('click',()=>{S.letter=lt.value.trim();save();nav(12)});
+enter[11]=()=>{lt.value=S.letter||'';markChip(null);letterUI()};
+
+// หน้า 12 ซองประทับตรา
+let envT=null,envI=0;
+function cycle(stg,n,ms,onLoop){
+  const fr=$$('.fr',stg);let i=0;
+  const set=k=>fr.forEach((f,j)=>f.classList.toggle('on',j===k));
+  set(0);
+  return setInterval(()=>{i=(i+1)%n;set(i);if(i===0&&onLoop)onLoop()},ms);
+}
+enter[12]=()=>{
+  const btn=$('#get');btn.disabled=true;
+  clearInterval(envT);
+  const stg=$('#stg12');
+  if(reduced){$$('.fr',stg).forEach((f,j)=>f.classList.toggle('on',j===3));btn.disabled=false;return}
+  let looped=false;
+  envT=cycle(stg,4,CFG.ENV_FRAME_MS,()=>{looped=true;btn.disabled=false});
+  // เผื่อกรณีเฟรมครบรอบแรกแล้ว ปลดปุ่มทันทีที่เล่นถึงเฟรมสุดท้าย
+  later(()=>{btn.disabled=false},CFG.ENV_FRAME_MS*4);
+};
+leave[12]=()=>{clearInterval(envT)};
+$('#get').addEventListener('click',()=>nav(13,{mode:'replace'}));
+
+// หน้า 13 โหลด
+let loadTok=0,loadT=null;
+enter[13]=()=>{ startLoad() };
+leave[13]=()=>{loadTok++;clearInterval(loadT)};
+function startLoad(){
+  const tok=++loadTok;
+  const nmEl=$('#nm13');nmEl.style.setProperty('--ny',CFG.NAME_Y);
+  $('#nm13t').textContent=playerName();
+  clearInterval(loadT);
+  const stg=$('#stg13');
+  if(reduced)$$('.fr',stg).forEach((f,j)=>f.classList.toggle('on',j===4));
+  else loadT=cycle(stg,5,CFG.LOAD_FRAME_MS);
+  const t0=performance.now();
+  let failed=false;
+  const fail=()=>{
+    if(tok!==loadTok||failed)return;failed=true;clearInterval(loadT);
+    nav(15,{mode:'none',dir:0});
+  };
+  const timeout=setTimeout(fail,CFG.LOAD_TIMEOUT_MS);
+  Promise.all([buildCards(),wait(CFG.LOAD_MIN_MS)]).then(()=>{
+    clearTimeout(timeout);
+    if(tok!==loadTok||failed)return;
+    clearInterval(loadT);
+    nav(14,{mode:'replace'});
+  }).catch(()=>{clearTimeout(timeout);fail()});
+}
+$('#retry').addEventListener('click',()=>{cardKey='';cards=null;nav(13,{mode:'none',dir:0})});
+
+// หน้า 14 ผลลัพธ์
+enter[14]=async()=>{
+  $('#hide').checked=!!S.hide;
+  const box=$('#cardbox');
+  try{
+    const c=await buildCards();
+    if(cur!==14)return;
+    $('#cwait')&&$('#cwait').remove();
+    if(!c.show.parentNode){box.append(c.show,c.hide)}
+    applyHide(true);
+    $('#save').disabled=false;
+    sendStats();
+  }catch(e){
+    const w=$('#cwait');if(w)w.textContent='สร้างการ์ดไม่สำเร็จ ลองรีเฟรชหน้านี้นะ';
+  }
+};
+function applyHide(){
+  if(!cards)return;
+  const h=$('#hide').checked;S.hide=h;save();
+  cards.show.classList.toggle('off',h);cards.hide.classList.toggle('off',!h);
+  const r=result();
+  box14Label(r);
+}
+function box14Label(r){
+  const t=`การ์ดคำอวยพรจาก${CHARS[r.g].name} ถึง ${playerName()}`;
+  $('#cardbox').setAttribute('role','img');$('#cardbox').setAttribute('aria-label',t);
+}
+$('#hide').addEventListener('change',applyHide);
+
+/* ================= คลิกในหน้า ================= */
+app.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');
+  if(g){nav(+g.dataset.go);return}
+  const a=e.target.closest('[data-act]');
+  if(a){
+    const k=a.dataset.act;
+    if(k==='back')goBack();
+    else if(k==='skipname'){S.name='';save();nav(11)}
+    else if(k==='next')nav(cur+1);
+    return;
+  }
+  const o=e.target.closest('.opt');
+  if(o){
+    const p=cur;
+    $$('.opt',pageEl[p]).forEach(b=>b.setAttribute('aria-checked',b===o?'true':'false'));
+    S.ans[p]=+o.dataset.oi;save();
+    clearTimers();
+    later(()=>{if(cur===p)nav(p+1)},CFG.ANSWER_DELAY);
+  }
+});
+$('#again').addEventListener('click',()=>{
+  stat('replay');
+  S={name:'',letter:'',ans:{},orders:{},hide:false,p:1,src:'typed'};
+  try{sessionStorage.removeItem(KEY)}catch(e){}
+  cards=null;cardKey='';sid=null;sent=false;
+  history.replaceState({p:1,d:0},'');depth=0;
+  show(1,'fade',true);
+});
+
+/* ================= วาดการ์ด 1080×1920 ================= */
+const FONT='"Google Sans","Noto Sans Thai","Loma","Tahoma",sans-serif';
+const W=1080,H=1920;
+let cards=null,cardKey='',building=null;
+function fontsReady(){
+  const t='ทดสอบ Happy 2027';
+  return Promise.race([
+    Promise.all([400,600,700].map(w=>document.fonts.load(`${w} 32px "Google Sans"`,t).catch(()=>0)).concat([400,600,700].map(w=>document.fonts.load(`${w} 32px "Noto Sans Thai"`,t).catch(()=>0)))).then(()=>document.fonts.ready),
+    wait(3000)
+  ]);
+}
+function F(ctx,w,s){ctx.font=`${w} ${s}px ${FONT}`}
+function tokens(t){if(WSEG)return Array.from(WSEG.segment(t),x=>x.segment);return t.split(/(\s+)/)}
+function wrapText(ctx,text,maxW){
+  const lines=[];let line='';
+  const push=()=>{if(line.trim())lines.push(line.trimEnd());line=''};
+  for(let tk of tokens(text)){
+    if(ctx.measureText(tk).width>maxW){ // คำยาวเกินบรรทัด ตัดตามตัวอักษร
+      for(const g of graphemes(tk)){
+        if(ctx.measureText(line+g).width>maxW&&line)push();
+        line+=g;
+      }
+      continue;
+    }
+    if(ctx.measureText(line+tk).width>maxW&&line.trim()){push();tk=tk.trimStart()}
+    line+=tk;
+  }
+  push();return lines;
+}
+function fitLines(ctx,text,maxW,maxLines,size,min,weight){
+  for(let s=size;s>=min;s-=2){F(ctx,weight,s);const l=wrapText(ctx,text,maxW);if(l.length<=maxLines)return{size:s,lines:l}}
+  F(ctx,weight,min);const l=wrapText(ctx,text,maxW);return{size:min,lines:l.slice(0,maxLines),over:l.length>maxLines};
+}
+function fitOne(ctx,text,maxW,size,min,weight){
+  let s=size;F(ctx,weight,s);
+  while(s>min&&ctx.measureText(text).width>maxW){s-=2;F(ctx,weight,s)}
+  return s;
+}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function paw(ctx,cx,cy,s,col){ // รอยกีบสำรอง (ใช้เมื่อยังไม่มีไฟล์ p14-hoof)
+  ctx.save();ctx.fillStyle=col;ctx.translate(cx,cy);
+  [-1,1].forEach(k=>{ctx.beginPath();ctx.ellipse(k*s*.2,0,s*.17,s*.4,k*.18,0,Math.PI*2);ctx.fill()});
+  ctx.restore();
+}
+function igIcon(ctx,x,y,s,col){
+  ctx.save();ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=Math.max(2,s/12);
+  rr(ctx,x+1,y+1,s-2,s-2,s*.28);ctx.stroke();
+  ctx.beginPath();ctx.arc(x+s/2,y+s/2,s*.22,0,Math.PI*2);ctx.stroke();
+  ctx.beginPath();ctx.arc(x+s*.76,y+s*.24,s*.05,0,Math.PI*2);ctx.fill();ctx.restore();
+}
+const COL={accent:'#B94E35',ink:'#1C1C14',surface:'#FDF9EC',inv:'#F4F1E3'};
+const ACC={fighter:'#B94E35',healer:'#879B79',explorer:'#397F9B',steady:'#405C48'}; // สีประจำ type (Project by / ไอคอนคำพูด)
+const IGPATH=(/ d="([^"]+)"/.exec(I.ig)||[])[1];
+const rad=d=>d*Math.PI/180;
+/* วางข้อความบรรทัดเดียวให้กึ่งกลางกล่อง line-height lh (ที่ y = บนสุดของกล่อง) */
+function T(ctx,str,x,y,lh,w,s,col,align){F(ctx,w,s);ctx.fillStyle=col;ctx.textAlign=align||'center';ctx.textBaseline='middle';ctx.fillText(str,x,y+lh/2);ctx.textBaseline='top';ctx.textAlign='left'}
+/* ข้อความหมุนรอบจุดกึ่งกลางกล่อง */
+function rot(ctx,cx,cy,deg,fn){ctx.save();ctx.translate(cx,cy);ctx.rotate(rad(deg));fn();ctx.restore()}
+
+/* ไอคอนเครื่องหมายคำพูด 40×40 (path จากไฟล์ Icon=quote_left / quote_right ขยาย 2 เท่า) */
+function quote(ctx,cx,cy,open,col){
+  ctx.save();ctx.translate(cx-20,cy-20);ctx.scale(2,2);ctx.fillStyle=col;ctx.fill(new Path2D(open?QPATH.l:QPATH.r));ctx.restore();
+}
+async function drawCard(hide,A,r,key){
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const ctx=cv.getContext('2d');ctx.textBaseline='top';ctx.textAlign='left';
+  const C=CFG.CARD,ch=CHARS[r.g],name=playerName(),acc=ACC[r.g]||COL.accent;
+  /* พื้นหลัง: รูปจาก Figma (มีกีบ ตราประทับ จุดทาง การ์ดจดหมายอยู่ในรูปแล้ว) hide = รุ่นมีตราประทับปิดจดหมาย */
+  const bg=hide&&A.bgHide?A.bgHide:A.bg;
+  if(bg)ctx.drawImage(bg,0,0,W,H);
+  else{ctx.fillStyle='#B94E35';ctx.fillRect(0,0,W,H);ctx.fillStyle='#DDB890';ctx.fillRect(0,0,W,972);ctx.fillStyle='#FDF9EC';rr(ctx,80,604,920,440,4);ctx.fill()}
+  /* Project by (กรอบ 342×16 ที่ 369,64) 14/20 SemiBold สีตาม type */
+  {
+    const s=C.proj,t1='Happy New Year Project by',t2='@at_noon',ic=16;
+    F(ctx,600,s);const w1=ctx.measureText(t1).width,w2=ctx.measureText(t2).width;
+    let x=540-(w1+4+ic+2+w2)/2;const y=62;
+    T(ctx,t1,x,y,20,600,s,acc,'left');x+=w1+4;
+    if(IGPATH){ctx.save();ctx.translate(x,64);ctx.scale(.8,.8);ctx.fillStyle=acc;ctx.fill(new Path2D(IGPATH));ctx.restore()}
+    x+=ic+2;T(ctx,t2,x,y,20,600,s,acc,'left');
+  }
+  /* ตัวละคร: กรอบ 512 เริ่ม (104,192) */
+  const bx=104,bw=512,cx=bx+bw/2;
+  T(ctx,'คุณได้รับคำอวยพรจาก',cx,192,40,700,28,COL.ink);
+  if(A.tag)ctx.drawImage(A.tag,bx-2.5,256-2.5,517,93);
+  else{ctx.fillStyle=COL.accent;rr(ctx,bx,256,bw,88,40);ctx.fill()}
+  {const s=fitOne(ctx,ch.name,bw-32,C.tag,24,700);T(ctx,ch.name,cx,256,88,700,s,COL.inv)}
+  {
+    let y=368;
+    const l1=fitLines(ctx,'ตัวแทนของคนที่ '+ch.short,bw,2,28,22,700);
+    F(ctx,700,l1.size);l1.lines.forEach(ln=>{T(ctx,ln,cx,y,40,700,l1.size,COL.ink);y+=40});
+    const l2=fitLines(ctx,ch.long,bw,2,28,22,400);
+    l2.lines.forEach(ln=>{T(ctx,ln,cx,y,40,400,l2.size,COL.ink);y+=40});
+  }
+  /* แสตมป์ 320×400 ที่ (656,120) */
+  if(A.stamp)ctx.drawImage(A.stamp,656,120,320,400);
+  /* การ์ดคำอวยพร 920×440 ที่ (80,604) */
+  {
+    const cardX=80,cardY=604,mid=cardX+460;
+    // ถึง ... ชื่อ
+    {
+      let s=C.to;const t='ถึง ...',gap=8,maxW=824;
+      const meas=z=>{F(ctx,400,z);const a=ctx.measureText(t).width;F(ctx,700,z);return[a,ctx.measureText(name).width]};
+      let [a,b]=meas(s);while(s>20&&a+gap+b>maxW){s-=2;[a,b]=meas(s)}
+      const x0=mid-(a+gap+b)/2,y=cardY+70;
+      T(ctx,t,x0,y,40,400,s,COL.ink,'left');T(ctx,name,x0+a+gap,y,40,700,s,COL.ink,'left');
+    }
+    // ข้อความคำอวยพร: icon 40 + gap 4 + ข้อความ (Bold 32/48) + gap 4 + icon 40
+    const top=cardY+130,w=824,bottomLimit=cardY+440-24;
+    let best=null;
+    for(const b of [ch.bless,ch.blessS]){
+      const f=fitLines(ctx,'ในปี 2027 นี้ '+b,w,5,C.bless,26,700);
+      const lh=Math.round(f.size*1.5);best={f,lh};
+      if(!f.over&&top+40+4+f.lines.length*lh+4+40<=bottomLimit)break;
+    }
+    const {f,lh}=best;
+    const qy=top;
+    quote(ctx,mid,qy+20,true,acc);
+    F(ctx,700,f.size);f.lines.forEach((ln,i)=>T(ctx,ln,mid,top+44+i*lh,lh,700,f.size,COL.ink));
+    const ey=top+44+f.lines.length*lh+4;
+    quote(ctx,mid,ey+20,false,acc);
+  }
+  /* ชื่อเส้นทาง "ความทรงจำ / ตลอดปี 2026": สองข้อความหมุนแยกกัน (จุดกึ่งกลางกล่อง = bbox ที่ Figma บอก) */
+  rot(ctx,459.9,1120.6,-9.6,()=>T(ctx,'ความทรงจำ',0,-20,40,700,28,COL.ink,'center'));
+  rot(ctx,609.45,1107.9,-1.35,()=>T(ctx,'ตลอดปี 2026',0,-20,40,700,28,COL.ink,'center'));
+  /* ป้ายบนเส้นทาง: กล่อง 240 กว้าง กึ่งกลางตาม bbox (x,y มุมซ้ายบนของกรอบที่หมุนแล้ว) */
+  {
+    const L=[[76,1220,241.7,50.1,-3.38],[314,1292,242.7,67.8,-7.68],[533,1176,241.7,50.1,-3.38],[772,1248,242.7,67.8,-7.68]];
+    const labs=routeLabels();
+    L.forEach(([lx,ly,lw,lh,deg],i)=>{
+      const f=fitLines(ctx,labs[i],240,2,C.route,18,700);
+      rot(ctx,lx+lw/2,ly+lh/2,deg,()=>{
+        const tot=f.lines.length*36;
+        f.lines.forEach((ln,k)=>T(ctx,ln,0,-tot/2+k*36,36,700,f.size,COL.ink));
+      });
+    });
+  }
+  /* จดหมายถึงตัวเอง: การ์ด 560×300 เอียง +3° กึ่งกลาง (458.4,1510.4); ฉบับ hide มีตราประทับอยู่ในรูปแล้ว */
+  if(!hide){
+    rot(ctx,458.4,1510.4,3,()=>{
+      ctx.translate(-280,-150);
+      T(ctx,'จดหมายถึงตัวเองในปี 2027',280,124,40,700,28,COL.ink);
+      const f=fitLines(ctx,S.letter.trim(),480,3,C.recap,18,400);
+      f.lines.forEach((ln,i)=>T(ctx,ln,280,172+i*36,36,400,f.size,COL.ink));
+    });
+  }
+  /* เหรียญ 320×320 ที่ (671,1359); รูป export มีขอบเงาเพิ่ม 8px รอบด้าน */
+  if(A.medal){const m=A.medal,k=m.naturalWidth/320>1.2?1:1;ctx.drawImage(m,831-m.naturalWidth/2,1519-m.naturalHeight/2,m.naturalWidth,m.naturalHeight)}
+  else{ctx.fillStyle='#D9A441';ctx.beginPath();ctx.arc(831,1519,150,0,Math.PI*2);ctx.fill()}
+  /* ท้ายการ์ด x80 กว้าง 920 */
+  T(ctx,'Happy New Year',540,1728,36,700,24,COL.surface);
+  {const t='ทุกเส้นทางมีเรื่องราว ทุกจังหวะมีความหมาย แค่เดินทางมาได้ก็เก่งแล้ว';const s=fitOne(ctx,t,920,24,18,700);T(ctx,t,540,1768,36,700,s,COL.surface)}
+  {const t='ขอให้ก้าวต่อไปในปีแพะอย่างมั่นใจ';const s=fitOne(ctx,t,920,32,22,700);T(ctx,t,540,1808,48,700,s,COL.surface)}
+  cv.className=hide?'off':'';
+  if(hide)cv.classList.add('off');
+  return cv;
+}
+async function buildCards(){
+  const r=result();
+  const key=JSON.stringify([r.g,S.name,S.letter,S.ans]);
+  if(cards&&cardKey===key)return cards;
+  if(building&&building.key===key)return building.p;
+  const p=(async()=>{
+    await fontsReady();
+    const [bg,bgHide,stamp,tag,medal]=await Promise.all([
+      loadImg('p14-card-bg-'+r.g),loadImg('p14-card-bg-'+r.g+'-hide'),loadImg('p14-stamp-'+r.g),loadImg('p14-nametag-'+r.g),
+      loadImg('p14-medal-'+((S.ans[8]!=null?S.ans[8]:0)+1))
+    ]);
+    const A={bg,bgHide,stamp,tag,medal};
+    const show=await drawCard(false,A,r,key);
+    const hide=await drawCard(true,A,r,key);
+    show.classList.remove('off');hide.classList.add('off');
+    cards={show,hide};cardKey=key;
+    return cards;
+  })();
+  building={key,p};
+  try{return await p}finally{if(building&&building.p===p)building=null}
+}
+
+/* ================= บันทึก / แชร์ ================= */
+const toastEl=$('#toast');let toastT=null;
+function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),2200)}
+const UA=navigator.userAgent||'';
+const inApp=/Line\/|FBAN|FBAV|Instagram|FB_IAB|MicroMessenger|Messenger/i.test(UA);
+const isIOS=/iP(hone|ad|od)/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function blobOf(cv){return new Promise((res,rej)=>{cv.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',.9)})}
+const ov=$('#ov'),ovimg=$('#ovimg');let ovUrl=null;
+$('#ovclose').addEventListener('click',()=>{ov.classList.remove('on');if(ovUrl){URL.revokeObjectURL(ovUrl);ovUrl=null}});
+$('#save').addEventListener('click',async()=>{
+  if(!cards)return;
+  stat('save');
+  const btn=$('#save');btn.disabled=true;
+  try{
+    const cv=$('#hide').checked?cards.hide:cards.show;
+    const blob=await blobOf(cv);
+    const file=new File([blob],'happy-new-year-2027.jpg',{type:'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:SITE_NAME});return}
+      catch(e){if(e&&e.name==='AbortError')return}
+    }
+    if(isIOS||inApp){
+      if(ovUrl)URL.revokeObjectURL(ovUrl);
+      ovUrl=URL.createObjectURL(blob);ovimg.src=ovUrl;ov.classList.add('on');return;
+    }
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download='happy-new-year-2027.jpg';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+    toast('บันทึกรูปแล้ว');
+  }catch(e){toast('บันทึกรูปไม่สำเร็จ ลองอีกครั้งนะ')}
+  finally{btn.disabled=false}
+});
+$('#share').addEventListener('click',async()=>{
+  stat('share');
+  const url=CFG.SITE_URL||location.href.split('#')[0];
+  try{
+    if(navigator.share){await navigator.share({title:SITE_NAME,text:CAPTION,url});return}
+  }catch(e){if(e&&e.name==='AbortError')return}
+  try{
+    await navigator.clipboard.writeText(url);toast('คัดลอกลิงก์แล้ว');
+  }catch(e){
+    const t=document.createElement('textarea');t.value=url;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();
+    try{document.execCommand('copy');toast('คัดลอกลิงก์แล้ว')}catch(x){window.prompt&&toast('คัดลอกลิงก์ไม่สำเร็จ')}
+    t.remove();
+  }
+});
+
+/* ================= สถิติ (ปิดไว้ก่อน) ================= */
+let sid=null,sent=false;
+function statsOn(){
+  if(!CFG.STATS_ENABLED||!CFG.STATS_URL)return false;
+  try{if(localStorage.getItem('nyq-optout')==='1')return false}catch(e){}
+  if(navigator.doNotTrack==='1'||/[?&]nostats\b/.test(location.search))return false;
+  return true;
+}
+function post(o){
+  try{fetch(CFG.STATS_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).catch(()=>{})}catch(e){}
+}
+function sendStats(){
+  if(sent||!statsOn())return;sent=true;
+  sid=sid||(Math.random().toString(36).slice(2)+Date.now().toString(36));
+  const r=result();
+  post({t:'result',sid,v:1,q:QS.map(q=>GROUPS[S.ans[q.p]]),res:r.g,thank:S.ans[8],
+    nameSkipped:!S.name.trim(),letterSrc:S.src,letterLen:glen(S.letter),hide:!!S.hide});
+}
+function stat(ev){
+  if(!statsOn())return;
+  sid=sid||(Math.random().toString(36).slice(2)+Date.now().toString(36));
+  post({t:'event',sid,ev,hide:!!S.hide,p:cur});
+}
+// ไม่เก็บ: ชื่อ ข้อความจดหมาย IP หรือข้อมูลที่ระบุตัวคนได้
+
+/* ================= เริ่มต้น ================= */
+$('#hide').addEventListener('change',()=>{});
+(function boot(){
+  loadSaved();
+  let p=1,st=history.state;
+  if(st&&st.p){p=st.p;depth=st.d||0}
+  else if(S.p>1)p=S.p;
+  if(p>=12)p=complete()?14:1;
+  else if(p>=3&&p<=6&&false)p=p;
+  if(p>14||p<1)p=1;
+  history.replaceState({p,d:depth},'');
+  show(p,0,false);
+  if(p===1)history.replaceState({p:1,d:0},'');
+})();
+
+// กันซูมสองนิ้วนอกช่องกรอก ไม่เปลี่ยนค่า: ปล่อยให้เบราว์เซอร์จัดการ
+document.addEventListener('visibilitychange',()=>{});
+})();
+</script>
+</body>
+</html>
