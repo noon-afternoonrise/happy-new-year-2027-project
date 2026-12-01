@@ -6,11 +6,12 @@
 <title>ปีใหม่ รับคำอวยพรจากแพะกัน</title>
 <meta name="description" content="ชวนบันทึกเรื่องราวตลอดปี 2026 และเติมกำลังใจให้ตัวเอง ก่อนออกเดินทางสู่ปีใหม่">
 <meta name="theme-color" content="#FDF9EC">
-<!-- TODO: ใส่ลิงก์จริงหลัง deploy (ต้องเป็น URL เต็ม https://...) -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="ตลอดปีที่ผ่านมาเป็นยังไงบ้าง ?">
 <meta property="og:description" content="ชวนบันทึกเรื่องราวตลอดปี 2026 และเติมกำลังใจให้ตัวเอง ก่อนออกเดินทางสู่ปีใหม่">
-<meta property="og:image" content="assets/og-image.jpg">
+<meta property="og:image" content="https://noon-afternoonrise.github.io/happy-new-year-2027-project/assets/og-image.jpg">
+<meta property="og:url" content="https://noon-afternoonrise.github.io/happy-new-year-2027-project/">
+<meta name="twitter:image" content="https://noon-afternoonrise.github.io/happy-new-year-2027-project/assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -229,9 +230,9 @@ body.nobrush .btn::before,body.nobrush .opt::before,body.nobrush .chip::before,b
 
 /* ================= ตั้งค่า (แก้ตรงนี้ได้) ================= */
 const CFG = {
-  STATS_ENABLED:false,           // เปิดเมื่อตัดสินใจเก็บสถิติแล้ว (ต้องใส่ STATS_URL ด้วย)
-  STATS_URL:'',                  // URL ของ Apps Script / endpoint ที่รับสถิติ
-  SITE_URL:'',                   // ว่าง = ใช้ URL ของหน้านี้ ใส่ลิงก์จริงเมื่อ deploy ถ้าอยากล็อกค่า
+  STATS_ENABLED:true,            // เปิดเมื่อตัดสินใจเก็บสถิติแล้ว (ต้องใส่ STATS_URL ด้วย)
+  STATS_URL:'https://script.google.com/macros/s/AKfycbz9SXKYMFjG_0ZPh9UIuYVyzvfLUoZuDSy6aFNUuG1G-NOmX81Mn9MyNZ3zpmfPGJXDQg/exec',                  // URL ของ Apps Script / endpoint ที่รับสถิติ
+  SITE_URL:'https://noon-afternoonrise.github.io/happy-new-year-2027-project/',                   // ว่าง = ใช้ URL ของหน้านี้ ใส่ลิงก์จริงเมื่อ deploy ถ้าอยากล็อกค่า
   ANSWER_DELAY:700,              // หน่วงหลังเลือกคำตอบ (ms)  ถ้าเพื่อนกดย้อนแก้บ่อยให้ขยับเป็น 1200
   PAGE_MS:250,                   // เวลาเลื่อนหน้า
   ENV_FRAME_MS:500,              // หน้า 12 เวลาต่อเฟรม
