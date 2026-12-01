@@ -234,7 +234,10 @@ const CFG = {
   STATS_URL:'https://script.google.com/macros/s/AKfycbz9SXKYMFjG_0ZPh9UIuYVyzvfLUoZuDSy6aFNUuG1G-NOmX81Mn9MyNZ3zpmfPGJXDQg/exec',                  // URL ของ Apps Script / endpoint ที่รับสถิติ
   SITE_URL:'https://noon-afternoonrise.github.io/happy-new-year-2027-project/',                   // ว่าง = ใช้ URL ของหน้านี้ ใส่ลิงก์จริงเมื่อ deploy ถ้าอยากล็อกค่า
   ANSWER_DELAY:700,              // หน่วงหลังเลือกคำตอบ (ms)  ถ้าเพื่อนกดย้อนแก้บ่อยให้ขยับเป็น 1200
-  PAGE_MS:250,                   // เวลาเลื่อนหน้า
+  PAGE_MS:250,                   // เวลาเลื่อนหน้า (แบบสำรองเมื่อเครื่องไม่รองรับพลิกกระดาษ)
+  TRANSITION:'peel',             // 'peel' = ม้วน/พับมุมกระดาษ, 'flip' = พลิกแบบปฏิทิน (ถ้าเครื่องไม่รองรับจะถอยเป็นแบบเลื่อน)
+  PEEL_MS:650,                   // เวลาม้วนกระดาษ (600–800 กำลังดี)
+  FLIP_MS:520,                   // เวลาพลิกกระดาษ (400–600 กำลังดี)
   ENV_FRAME_MS:500,              // หน้า 12 เวลาต่อเฟรม
   LOAD_FRAME_MS:500,             // หน้า 13 เวลาต่อเฟรม
   LOAD_MIN_MS:5500,              // หน้า 13 รออย่างน้อย (เฟรม 5 × 500ms × 2 รอบ + เผื่อ)
@@ -434,9 +437,10 @@ let tilePaper=NOISE,tileBlue=null;
 document.body.style.setProperty('--tile',tilePaper);
 loadImg('bg-paper-tile').then(im=>{if(im){tilePaper=`url("${im.src}")`;applyTile()}});
 loadImg('bg-blue-envelope-tile').then(im=>{if(im){tileBlue=`url("${im.src}")`;applyTile()}});
-function applyTile(){
-  const blue=cur>=12&&tileBlue;
-  document.body.classList.toggle('blue',cur>=12&&!!tileBlue);
+function applyTile(pg){
+  const n=pg==null?cur:pg;
+  const blue=n>=12&&tileBlue;
+  document.body.classList.toggle('blue',n>=12&&!!tileBlue);
   document.body.style.setProperty('--tile',blue?tileBlue:tilePaper);
 }
 
@@ -465,28 +469,131 @@ function fit(el){
   if(bl){for(let k=0.95;k>=0.4&&over();k-=0.05)bl.style.width=Math.round(342*k)+'px'}
 }
 window.addEventListener('resize',()=>{if(cur)fit(pageEl[cur])});
+const CAN_FLIP=(()=>{try{return !!(window.CSS&&CSS.supports&&CSS.supports('transform','perspective(10px) rotateY(10deg)'))}catch(e){return false}})();
+/* ให้หน้าที่พลิกมีพื้นกระดาษทึบ ไม่งั้นเนื้อหาจะลอยโปร่งใสทับกัน */
+function paperBg(){const c=getComputedStyle(document.body);return{c:c.backgroundColor,i:c.backgroundImage,s:c.backgroundSize,r:c.backgroundRepeat,p:c.backgroundPosition}}
+function paper(x,b){if(!b)return;x.style.backgroundColor=b.c;x.style.backgroundImage=b.i;x.style.backgroundSize=b.s;x.style.backgroundRepeat=b.r;x.style.backgroundPosition=b.p}
+const shade=(()=>{const d=document.createElement('div');d.style.cssText='position:absolute;inset:0;background:#3a2410;opacity:0;pointer-events:none;z-index:0';return d})();
+app.appendChild(shade);
+
+/* ===== ม้วน/พับมุมกระดาษ (peel) =====
+   หน้าเก่าถูกม้วนจากมุมขวาล่างไปมุมซ้ายบน เห็นหลังกระดาษ+เงาตรงรอยพับ ใช้แค่ clip-path + transform */
+const CAN_PEEL=CAN_FLIP&&(()=>{try{return CSS.supports('clip-path','polygon(0px 0px,1px 0px,1px 1px)')||CSS.supports('-webkit-clip-path','polygon(0px 0px,1px 0px,1px 1px)')}catch(e){return false}})();
+function mkPeel(css){const d=document.createElement('div');d.style.cssText='position:absolute;left:0;top:0;display:none;pointer-events:none;transform-origin:0 0;'+css;app.appendChild(d);return d}
+const pFlap=mkPeel('width:100%;height:100%');
+const pFlapG=document.createElement('div');pFlapG.style.cssText='position:absolute;left:0;top:0;transform-origin:0 0;background:linear-gradient(to left,rgba(58,36,16,.42) 0,rgba(255,255,255,.30) 12px,rgba(255,255,255,.12) 50px,rgba(58,36,16,.08) 150px,rgba(58,36,16,0) 320px)';
+pFlap.appendChild(pFlapG);
+const pUnder=mkPeel('background:linear-gradient(to right,rgba(58,36,16,.34) 0,rgba(58,36,16,.14) 26px,rgba(58,36,16,0) 110px);width:110px');
+const pFront=mkPeel('background:linear-gradient(to right,rgba(58,36,16,0) 0,rgba(58,36,16,.10) 40px,rgba(58,36,16,.26) 70px);width:70px');
+function clipHP(poly,d){
+  const out=[];
+  for(let i=0;i<poly.length;i++){
+    const a=poly[i],b=poly[(i+1)%poly.length],da=d(a),db=d(b);
+    if(da>=0)out.push(a);
+    if((da>=0)!==(db>=0)){const k=da/(da-db);out.push([a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k])}
+  }
+  return out;
+}
+function peelFrames(w,h,N){
+  const D=Math.hypot(w,h),G=D*2;
+  const rect=[[0,0],[w,0],[w,h],[0,h]];
+  const poly=(pts)=>{
+    const q=pts.length?pts.slice(0,8):[[0,0]];
+    while(q.length<8)q.push(q[q.length-1]);
+    return 'polygon('+q.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join(',')+')';
+  };
+  const F=[],P=[],U=[],S=[];
+  for(let i=0;i<=N;i++){
+    const t=i/N;
+    let e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    e=Math.max(e,.012);
+    const cx=w*(1-2*e),cy=h*(1-2*e)+h*.16*Math.sin(Math.PI*e);
+    const mx=(w+cx)/2,my=(h+cy)/2;
+    let ux=w-cx,uy=h-cy;const L=Math.hypot(ux,uy);ux/=L;uy/=L;
+    const sd=(p)=>(p[0]-mx)*ux+(p[1]-my)*uy;
+    let front=clipHP(rect,p=>-sd(p));
+    let flap=clipHP(rect,p=>sd(p)).map(p=>{const k=2*sd(p);return[p[0]-k*ux,p[1]-k*uy]});
+    flap=clipHP(clipHP(clipHP(clipHP(flap,p=>p[0]),p=>w-p[0]),p=>p[1]),p=>h-p[1]);
+    if(i===N){front=[];flap=[]}
+    const ph=Math.atan2(uy,ux)*180/Math.PI;
+    const base=`translate(${mx.toFixed(1)}px,${my.toFixed(1)}px) rotate(${ph.toFixed(2)}deg)`;
+    const cp=poly(front),fp=poly(flap);
+    F.push({clipPath:cp,webkitClipPath:cp});
+    P.push({clipPath:fp,webkitClipPath:fp});
+    S.push({transform:base+` translate(${(-D).toFixed(0)}px,${(-D).toFixed(0)}px)`});
+    U.push({transform:base+` translate(0px,${(-D).toFixed(0)}px)`});
+    F[i].fs={transform:base+` translate(-70px,${(-D).toFixed(0)}px)`};
+  }
+  return{F,P,S,U,D,G};
+}
+function clearPaper(x){x.style.backgroundColor=x.style.backgroundImage=x.style.backgroundSize=x.style.backgroundRepeat=x.style.backgroundPosition=x.style.transformOrigin=x.style.boxShadow=''}
 function show(p,dir,back){
   clearAnims();clearTimers();
   const tok=++showTok;
   const old=cur?pageEl[cur]:null;
+  const oldP=cur;
   if(cur&&leave[cur])leave[cur]();
   cur=p;S.p=p===15?13:p;save();
   cameBack=!!back;
   const el=pageEl[p];
   // กันหน้าค้าง: ปิดทุกหน้าที่ไม่ใช่หน้าเก่า/ใหม่ และล้าง transform ที่ค้าง
-  Object.values(pageEl).forEach(x=>{if(x!==el&&x!==old)x.classList.remove('on');x.style.transform='';x.style.opacity='';x.style.zIndex=''});
+  Object.values(pageEl).forEach(x=>{if(x!==el&&x!==old)x.classList.remove('on');x.style.transform='';x.style.opacity='';x.style.zIndex='';clearPaper(x)});
+  app.style.perspective=app.style.perspectiveOrigin=app.style.overflow='';shade.style.zIndex='';[pFlap,pUnder,pFront].forEach(x=>{x.style.display='none';x.style.zIndex=''});
   Object.values(pageEl).forEach(x=>{const pr=x.querySelector('.prog');if(pr)pr.style.visibility=''});
-  if(old&&old!==el&&!reduced&&dir){const po=old.querySelector('.prog');if(po&&el.querySelector('.prog'))po.style.visibility='hidden'}
+  const flip=!!(old&&old!==el&&!reduced&&dir&&dir!=='fade'&&CAN_FLIP);
+  const bgOld=paperBg();
+  if(old&&old!==el&&!reduced&&dir&&!flip){const po=old.querySelector('.prog');if(po&&el.querySelector('.prog'))po.style.visibility='hidden'}
   el.classList.add('on');el.scrollTop=0;
   if(enter[p])enter[p](!!back);
   fit(el);
   applyTile();
+  const bgNew=paperBg();
+  /* พื้นหลังนอกกรอบ (บน desktop) ไม่ให้เปลี่ยนก่อนหน้าที่จะพลิกไปถึง: เปลี่ยนกลางจังหวะพลิก */
+  if(flip&&((oldP>=12)!==(p>=12))){
+    applyTile(oldP);
+    const swapAt=(CFG.TRANSITION==='peel'&&CAN_PEEL?CFG.PEEL_MS:CFG.FLIP_MS)*.55;
+    timers.push(setTimeout(()=>{if(tok===showTok)applyTile()},swapAt));
+  }
   const h=$('h1,h2,h3,.bubble,.pt',el);
-  const finish=()=>{if(tok!==showTok)return;if(old&&old!==el)old.classList.remove('on');el.style.transform='';el.style.opacity='';el.style.zIndex='';if(old){old.style.transform='';old.style.opacity='';old.style.zIndex=''}if(h){try{h.focus({preventScroll:true})}catch(e){}}};
+  const finish=()=>{if(tok!==showTok)return;applyTile();[pFlap,pUnder,pFront].forEach(x=>x.style.display='none');if(old&&old!==el)old.classList.remove('on');el.style.transform='';el.style.opacity='';el.style.zIndex='';clearPaper(el);if(old){old.style.transform='';old.style.opacity='';old.style.zIndex='';clearPaper(old)}if(h){try{h.focus({preventScroll:true})}catch(e){}}};
   if(old&&old!==el&&!reduced&&dir==='fade'){
     old.style.zIndex=1;el.style.zIndex=2;
     const a1=el.animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease',fill:'both'});
     anims=[a1];a1.onfinish=()=>{try{a1.cancel()}catch(e){}finish()};
+  }else if(flip){
+    /* พลิกแบบปฏิทินตั้งโต๊ะ: บานพับอยู่ด้านบน ไปข้างหน้า = หน้าเก่าพลิกขึ้นไปด้านหลัง / ย้อนกลับ = หน้าที่กลับมาพลิกลงมาปิดทับ */
+    const fwd=dir>0;
+    const top=fwd?old:el,under=fwd?el:old;
+    paper(top,fwd?bgOld:bgNew);paper(under,fwd?bgNew:bgOld);
+    if(CFG.TRANSITION==='peel'&&CAN_PEEL){
+      const w=app.clientWidth,hh=app.clientHeight,K=peelFrames(w,hh,30);
+      const ord=a=>fwd?a:a.slice().reverse();
+      const opt={duration:CFG.PEEL_MS,easing:'linear',fill:'both'};
+      paper(pFlap,fwd?bgOld:bgNew);
+      pFlapG.style.width=K.D.toFixed(0)+'px';pFlapG.style.height=(K.D*2).toFixed(0)+'px';
+      pUnder.style.height=pFront.style.height=(K.D*2).toFixed(0)+'px';
+      under.style.zIndex=1;pUnder.style.zIndex=2;top.style.zIndex=3;pFront.style.zIndex=4;pFlap.style.zIndex=5;
+      [pFlap,pUnder,pFront].forEach(x=>x.style.display='block');
+      const as=[
+        top.animate(ord(K.F),opt),
+        pFlap.animate(ord(K.P),opt),
+        pFlapG.animate(ord(K.S),opt),
+        pUnder.animate(ord(K.U),opt),
+        pFront.animate(ord(K.F.map(f=>f.fs)),opt)
+      ];
+      anims=as;
+      as[0].onfinish=()=>{as.forEach(a=>{try{a.cancel()}catch(e){}});[pFlap,pUnder,pFront].forEach(x=>{x.style.display='none';x.style.zIndex=''});finish()};
+    }else{
+    top.style.transformOrigin='center top';
+    app.style.perspective='1500px';app.style.perspectiveOrigin='50% 0%';app.style.overflow='visible';
+    under.style.zIndex=1;shade.style.zIndex=2;top.style.zIndex=3;
+    const A=[{transform:'rotateX(0deg)',opacity:1},{transform:'rotateX(86deg)',opacity:1,offset:.92},{transform:'rotateX(90deg)',opacity:0}];
+    const opt={duration:CFG.FLIP_MS,easing:'cubic-bezier(.45,.02,.3,1)',fill:'both'};
+    const a1=top.animate(fwd?A:[A[2],{...A[1],offset:.08},A[0]],opt);
+    const a2=shade.animate(fwd?[{opacity:.28},{opacity:0}]:[{opacity:0},{opacity:.28}],opt);
+    anims=[a1,a2];
+    a1.onfinish=()=>{try{a1.cancel();a2.cancel()}catch(e){}top.style.transformOrigin='';app.style.perspective=app.style.perspectiveOrigin=app.style.overflow='';shade.style.zIndex='';finish()};
+    }
   }else if(old&&old!==el&&!reduced&&dir){
     const w=app.clientWidth;
     old.style.zIndex=1;el.style.zIndex=2;
@@ -775,7 +882,13 @@ const ACC={fighter:'#B94E35',healer:'#879B79',explorer:'#397F9B',steady:'#405C48
 const IGPATH=(/ d="([^"]+)"/.exec(I.ig)||[])[1];
 const rad=d=>d*Math.PI/180;
 /* วางข้อความบรรทัดเดียวให้กึ่งกลางกล่อง line-height lh (ที่ y = บนสุดของกล่อง) */
-function T(ctx,str,x,y,lh,w,s,col,align){F(ctx,w,s);ctx.fillStyle=col;ctx.textAlign=align||'center';ctx.textBaseline='middle';ctx.fillText(str,x,y+lh/2);ctx.textBaseline='top';ctx.textAlign='left'}
+function T(ctx,str,x,y,lh,w,s,col,align){
+  /* จัดกึ่งกลาง/ชิดขวาเอง ไม่พึ่ง ctx.textAlign เพราะ Safari บน iPhone จัดข้อความไทยผิดตำแหน่ง (ชิดซ้ายที่จุดกึ่งกลาง) */
+  F(ctx,w,s);ctx.fillStyle=col;ctx.textBaseline='middle';ctx.textAlign='left';
+  const a=align||'center';let dx=0;
+  if(a!=='left'){const m=ctx.measureText(str).width;dx=a==='right'?-m:-m/2}
+  ctx.fillText(str,x+dx,y+lh/2);ctx.textBaseline='top'
+}
 /* ข้อความหมุนรอบจุดกึ่งกลางกล่อง */
 function rot(ctx,cx,cy,deg,fn){ctx.save();ctx.translate(cx,cy);ctx.rotate(rad(deg));fn();ctx.restore()}
 
