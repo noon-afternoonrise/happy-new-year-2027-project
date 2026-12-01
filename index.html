@@ -861,7 +861,7 @@ async function drawCard(hide,A,r,key){
     rot(ctx,458.4,1510.4,3,()=>{
       ctx.translate(-280,-150);
       T(ctx,'จดหมายถึงตัวเองในปี 2027',280,124,40,700,28,COL.ink);
-      const f=fitLines(ctx,S.letter.trim(),480,3,C.recap,18,400);
+      const f=fitLines(ctx,S.letter.trim(),380,3,C.recap,18,400); /* กว้าง 380 เพื่อไม่ให้ชนเหรียญ (ขอบซ้ายเหรียญ x≈671) */
       f.lines.forEach((ln,i)=>T(ctx,ln,280,172+i*36,36,400,f.size,COL.ink));
     });
   }
