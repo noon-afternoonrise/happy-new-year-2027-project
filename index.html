@@ -98,6 +98,11 @@ body.nobrush .btn::before,body.nobrush .opt::before,body.nobrush .chip::before,b
 .navrow .btn{width:80px}
 
 /* choices (Figma > Card Choice) */
+.page.tight .opt{padding-top:4px;padding-bottom:4px;min-height:36px}
+.page.tight .pg{gap:4px}
+.page.tight .g16,.page.tight .g24{gap:8px!important}
+.page.tight .chips{gap:4px}
+.page.tight .mid{padding-top:4px!important;padding-bottom:4px!important}
 .opts{display:flex;flex-direction:column;gap:16px;width:100%}
 .opt{font:inherit;width:100%;min-height:40px;padding:8px 16px;cursor:pointer;position:relative;isolation:isolate;border:0;background:none;
   --bg:#FDF9EC;--bc:#354479;color:#354479;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:2px;font-size:14px;line-height:20px;border-radius:8px}
@@ -362,7 +367,7 @@ const hoof=n=>`<div class="hoofdeco"><span class="ph" data-img="hoofprint-deco-$
 const navrow=()=>`<div class="navrow">${back()}<button class="btn t" type="button" data-act="next" hidden><span>ต่อไป</span>${I.right}</button></div>`;
 const shell=(top,mid,foot,o)=>`<div class="pg">${top||''}<div class="mid${o&&o.c?' c':''}${o&&o.w?' w':''}">${mid}</div>${foot?`<div class="foot">${foot}</div>`:''}</div>`;
 const PAGES={};
-PAGES[1]=shell('',`<div class="g16"><h1 tabindex="-1">เดินทางด้วยม้ามาตลอดปี 2026 ถึงเวลาส่งไม้ต่อให้แพะพาไปในปี 2027</h1><div class="bleed">${img('p01-cover',342,160)}</div><p class="sub">ทุกการเดินทางมีเรื่องราวที่น่าบันทึกไว้ ก่อนออกเดินทางครั้งใหม่ มาเริ่มด้วยคำอวยพรดี ๆ กัน</p></div>
+PAGES[1]=shell('',`<div class="g16"><h1 tabindex="-1">เดินทางด้วยม้ามาตลอดปี 2026<br>ถึงเวลาส่งไม้ต่อ<br>ให้แพะพาไปในปี 2027</h1><div class="bleed">${img('p01-cover',342,160)}</div><p class="sub">ทุกการเดินทางมีเรื่องราวที่น่าบันทึกไว้ ก่อนออกเดินทางครั้งใหม่ มาเริ่มด้วยคำอวยพรดี ๆ กัน</p></div>
   <button class="btn p" type="button" data-go="2">เริ่มบันทึกการเดินทาง</button>`,proj,{c:1});
 PAGES[2]=shell('',`<h2 tabindex="-1">พร้อมเดินทางย้อนเวลากลับไปดูปี 2026 ของคุณหรือยัง ?</h2>
   <div class="clock" id="clock">
@@ -442,6 +447,23 @@ function clearAnims(){anims.forEach(a=>{a.onfinish=null;try{a.cancel()}catch(e){
 function later(fn,ms){const t=setTimeout(fn,ms);timers.push(t);return t}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 
+/* ปรับให้พอดีหน้าจอ: ถ้าเนื้อหาสูงเกิน ค่อยลดระยะห่างและย่อรูป เพื่อไม่ให้ต้อง scroll */
+function fit(el){
+  if(!el)return;
+  const mid=el.querySelector('.mid');if(!mid)return;
+  const bl=el.querySelector('.bleed'),op=el.querySelector('.opts');
+  el.classList.remove('tight');mid.style.paddingTop=mid.style.paddingBottom=mid.style.gap='';
+  if(bl)bl.style.width='';if(op)op.style.gap='';
+  const over=()=>el.scrollHeight-el.clientHeight>1;
+  if(!over())return;
+  mid.style.paddingTop=mid.style.paddingBottom='8px';
+  mid.style.gap=mid.classList.contains('w')?'24px':'16px';
+  if(!over())return;
+  if(op){op.style.gap='8px';if(!over())return}
+  el.classList.add('tight');if(!over())return;
+  if(bl){for(let k=0.95;k>=0.4&&over();k-=0.05)bl.style.width=Math.round(342*k)+'px'}
+}
+window.addEventListener('resize',()=>{if(cur)fit(pageEl[cur])});
 function show(p,dir,back){
   clearAnims();clearTimers();
   const tok=++showTok;
@@ -456,6 +478,7 @@ function show(p,dir,back){
   if(old&&old!==el&&!reduced&&dir){const po=old.querySelector('.prog');if(po&&el.querySelector('.prog'))po.style.visibility='hidden'}
   el.classList.add('on');el.scrollTop=0;
   if(enter[p])enter[p](!!back);
+  fit(el);
   applyTile();
   const h=$('h1,h2,h3,.bubble,.pt',el);
   const finish=()=>{if(tok!==showTok)return;if(old&&old!==el)old.classList.remove('on');el.style.transform='';el.style.opacity='';el.style.zIndex='';if(old){old.style.transform='';old.style.opacity='';old.style.zIndex=''}if(h){try{h.focus({preventScroll:true})}catch(e){}}};
