@@ -535,6 +535,7 @@ function show(p,dir,back){
   if(cur&&leave[cur])leave[cur]();
   cur=p;S.p=p===15?13:p;save();
   cameBack=!!back;
+  reach(p);
   const el=pageEl[p];
   // กันหน้าค้าง: ปิดทุกหน้าที่ไม่ใช่หน้าเก่า/ใหม่ และล้าง transform ที่ค้าง
   Object.values(pageEl).forEach(x=>{if(x!==el&&x!==old)x.classList.remove('on');x.style.transform='';x.style.opacity='';x.style.zIndex='';clearPaper(x)});
@@ -1081,6 +1082,9 @@ function stat(ev){
   sid=sid||(Math.random().toString(36).slice(2)+Date.now().toString(36));
   post({t:'event',sid,ev,hide:!!S.hide,p:cur});
 }
+/* นับว่าคนไปถึงหน้าไหนบ้าง (หน้าละครั้งต่อการเล่น) เพื่อดูว่าหลุดตรงไหน — ส่งแค่เลขหน้า ไม่มีคำตอบ */
+const seenP=new Set();
+function reach(p){if(p>=14||seenP.has(p))return;seenP.add(p);stat('page')}
 // ไม่เก็บ: ชื่อ ข้อความจดหมาย IP หรือข้อมูลที่ระบุตัวคนได้
 
 /* ================= เริ่มต้น ================= */
