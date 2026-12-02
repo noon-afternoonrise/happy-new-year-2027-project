@@ -192,12 +192,21 @@ body.nobrush .btn::before,body.nobrush .opt::before,body.nobrush .chip::before,b
 .hand.hr{animation:ccw 12s linear infinite}
 
 /* result */
-.page[data-p="14"]{padding-top:max(clamp(16px,4.7vh,40px),env(safe-area-inset-top))}
-.p14{flex:1 1 0;min-height:0}
-.p14 .cardwrap{flex:1;min-height:120px;width:100%;position:relative}
-.cardbox{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);height:100%;max-width:100%;aspect-ratio:1080/1920;background:#fff3;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.18);overflow:hidden;flex:none}
-.cardbox canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .2s}
-.cardbox canvas.off{opacity:0}
+.page[data-p="14"]{padding:max(40px,env(safe-area-inset-top)) 16px 0}
+.p14{flex:1 0 auto;max-width:none;gap:8px}
+.p14 h1{font-size:18px;line-height:28px;color:#354479}
+.p14 .cardwrap{width:100%;flex:none}
+.p14 .proj{margin-bottom:16px}
+.cardbox{position:relative;width:100%;aspect-ratio:1080/1920;background:#fff3;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.18);overflow:hidden}
+.cardbox canvas,.cardbox img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .2s,visibility 0s}
+.cardbox img{-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;-webkit-user-drag:none}
+.cardbox canvas.off,.cardbox img.off{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+/* แถบปุ่มติดล่าง (ตาม Figma: 14 Result - Sticky Button) */
+.stk{position:sticky;bottom:0;margin:auto -16px 0;width:calc(100% + 32px);flex:none;z-index:5;
+  padding:16px 24px calc(4px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;
+  background-color:var(--surface);background-image:var(--tile);box-shadow:0 -4px 4px rgba(0,0,0,.16)}
+.stk .chk{max-width:none}
+.stk .grp{display:flex;flex-direction:column;width:100%;max-width:400px;margin:0 auto}
 .cardbox .wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--outline)}
 .chk{display:flex;align-items:center;gap:4px;width:100%;max-width:342px;cursor:pointer;font-size:14px;line-height:20px;flex:none}
 .chk input{appearance:none;-webkit-appearance:none;width:24px;height:24px;flex:none;margin:0;border:2px solid var(--primary);border-radius:4px;background:#fff;display:grid;place-content:center;cursor:pointer}
@@ -213,7 +222,7 @@ body.nobrush .btn::before,body.nobrush .opt::before,body.nobrush .chip::before,b
 .ov .btn{width:auto;min-width:140px}
 .err{color:var(--error);font-weight:600;text-align:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (prefers-reduced-motion:reduce){.hand{animation:none!important}.prog .h{transition:none}.cardbox canvas{transition:none}}
+@media (prefers-reduced-motion:reduce){.hand{animation:none!important}.prog .h{transition:none}.cardbox canvas,.cardbox img{transition:none}}
 @media (max-height:700px){.hoofdeco{display:none}}
 </style>
 </head>
@@ -420,12 +429,13 @@ PAGES[13]=shell('',`<h1 class="sr" tabindex="-1" id="h13">กำลังเต�
   <div class="stage bleed" id="stg13">${[1,2,3,4,5].map(n=>`<div class="fr">${img('p13-goat-envelope-'+n,342,374)}</div>`).join('')}<div class="base" style="aspect-ratio:342/374"></div><div class="nm" id="nm13"><small>ถึง</small><span id="nm13t"></span></div></div>`,proj,{c:1});
 PAGES[15]=shell('',`<div class="g16"><h3 tabindex="-1" id="h15">รอม้ากับแพะเดินสักครู่นะ</h3><div class="bleed">${img('p0-try-again',342,240)}</div><p class="sub">หรือ</p>
   <button class="btn p" id="retry" type="button" style="width:310px;max-width:100%">ลองใหม่อีกครั้ง</button></div>`,proj,{c:1});
-PAGES[14]=`<div class="pg p14" style="gap:16px"><h1 tabindex="-1">สวัสดีปีใหม่ 2027</h1>
+PAGES[14]=`<div class="pg p14"><h1 tabindex="-1">สวัสดีปีใหม่ 2027</h1>
   <div class="cardwrap"><div class="cardbox" id="cardbox"><div class="wait" id="cwait">กำลังสร้างการ์ด...</div></div></div>
+  ${proj}</div>
+  <div class="stk" id="stk">
   <label class="chk"><input type="checkbox" id="hide"><span>ซ่อนข้อความในจดหมายถึงตัวเองในปี 2027</span></label>
-  <div class="g4" style="gap:8px"><div class="row"><button class="btn p" id="save" type="button" disabled>${I.dl}<span>บันทึกรูปภาพ</span></button><button class="btn s" id="share" type="button">${I.share}<span>ส่งให้เพื่อน</span></button></div>
-  <button class="btn t" type="button" id="again" style="width:100%">${I.refresh}<span>เล่นอีกรอบ</span></button></div>
-  ${proj}</div>`;
+  <div class="grp"><div class="row"><button class="btn p" id="save" type="button" disabled>${I.dl}<span>บันทึกรูปภาพ</span></button><button class="btn s" id="share" type="button">${I.share}<span>ส่งให้เพื่อน</span></button></div>
+  <button class="btn t" type="button" id="again" style="width:100%">${I.refresh}<span>เล่นอีกรอบ</span></button></div></div>`;
 
 document.body.classList.toggle('nobrush',!CFG.BRUSH);
 const app=$('#app');
@@ -783,6 +793,7 @@ enter[14]=async()=>{
     const c=await buildCards();
     if(cur!==14)return;
     $('#cwait')&&$('#cwait').remove();
+    box.querySelectorAll('canvas,img').forEach(x=>{if(x!==c.show&&x!==c.hide){if(x._url)URL.revokeObjectURL(x._url);x.remove()}});
     if(!c.show.parentNode){box.append(c.show,c.hide)}
     applyHide(true);
     $('#save').disabled=false;
@@ -996,6 +1007,18 @@ async function drawCard(hide,A,r,key){
   if(hide)cv.classList.add('off');
   return cv;
 }
+/* แปลง canvas เป็นรูปจริง (<img>) เพื่อให้กดค้างบันทึกรูปได้ ถ้าแปลงไม่ได้ใช้ canvas เดิม */
+async function toImg(cv){
+  try{
+    const blob=await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',.92));
+    const url=URL.createObjectURL(blob);
+    const im=new Image();im.decoding='async';im.alt='';im.draggable=false;im.src=url;
+    try{await im.decode()}catch(e){}
+    im._blob=blob;im._url=url;
+    cv.width=cv.height=0;
+    return im;
+  }catch(e){return cv}
+}
 async function buildCards(){
   const r=result();
   const key=JSON.stringify([r.g,S.name,S.letter,S.ans]);
@@ -1008,8 +1031,8 @@ async function buildCards(){
       loadImg('p14-medal-'+((S.ans[8]!=null?S.ans[8]:0)+1))
     ]);
     const A={bg,bgHide,stamp,tag,medal};
-    const show=await drawCard(false,A,r,key);
-    const hide=await drawCard(true,A,r,key);
+    const show=await toImg(await drawCard(false,A,r,key));
+    const hide=await toImg(await drawCard(true,A,r,key));
     show.classList.remove('off');hide.classList.add('off');
     cards={show,hide};cardKey=key;
     return cards;
@@ -1033,7 +1056,7 @@ $('#save').addEventListener('click',async()=>{
   const btn=$('#save');btn.disabled=true;
   try{
     const cv=$('#hide').checked?cards.hide:cards.show;
-    const blob=await blobOf(cv);
+    const blob=cv._blob||await blobOf(cv);
     const file=new File([blob],'happy-new-year-2027.jpg',{type:'image/jpeg'});
     if(navigator.canShare&&navigator.canShare({files:[file]})){
       try{await navigator.share({files:[file],title:SITE_NAME});return}
@@ -1091,6 +1114,14 @@ function stat(ev){
 /* นับว่าคนไปถึงหน้าไหนบ้าง (หน้าละครั้งต่อการเล่น) เพื่อดูว่าหลุดตรงไหน — ส่งแค่เลขหน้า ไม่มีคำตอบ */
 const seenP=new Set();
 function reach(p){if(p>=14||seenP.has(p))return;seenP.add(p);stat('page')}
+/* กดค้างที่การ์ด (≥0.5 วินาที) นับเป็น 'hold' — เป็นสัญญาณว่าคนอาจกำลังบันทึกรูปเอง (ไม่รู้ว่าบันทึกจริงไหม) */
+let holdT=null,holdLast=0;
+function holdFire(){const n=Date.now();if(n-holdLast<2000)return;holdLast=n;stat('hold')}
+(function(){const b=$('#cardbox');
+  b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;clearTimeout(holdT);holdT=setTimeout(holdFire,500)});
+  ['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t,()=>clearTimeout(holdT)));
+  b.addEventListener('contextmenu',holdFire);
+})();
 // ไม่เก็บ: ชื่อ ข้อความจดหมาย IP หรือข้อมูลที่ระบุตัวคนได้
 
 /* ================= เริ่มต้น ================= */
