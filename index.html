@@ -192,21 +192,36 @@ body.nobrush .btn::before,body.nobrush .opt::before,body.nobrush .chip::before,b
 .hand.hr{animation:ccw 12s linear infinite}
 
 /* result */
-.page[data-p="14"]{padding:max(40px,env(safe-area-inset-top)) 16px 0}
-.p14{flex:1 0 auto;max-width:none;gap:8px}
+.page[data-p="14"]{padding:max(40px,env(safe-area-inset-top)) 16px max(40px,env(safe-area-inset-bottom))}
+.p14{flex:1 0 auto;max-width:none;gap:16px}
 .p14 h1{font-size:18px;line-height:28px;color:#354479}
 .p14 .cardwrap{width:100%;flex:none}
-.p14 .proj{margin-bottom:16px}
+.p14 .chk{max-width:none}
+.p14 .grp{display:flex;flex-direction:column;gap:8px;width:100%;max-width:none}
 .cardbox{position:relative;width:100%;aspect-ratio:1080/1920;background:#fff3;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.18);overflow:hidden}
 .cardbox canvas,.cardbox img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .2s,visibility 0s}
 .cardbox img{-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;-webkit-user-drag:none}
 .cardbox canvas.off,.cardbox img.off{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
-/* แถบปุ่มติดล่าง (ตาม Figma: 14 Result - Sticky Button) */
-.stk{position:sticky;bottom:0;margin:auto -16px 0;width:calc(100% + 32px);flex:none;z-index:5;
-  padding:16px 24px calc(4px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;
-  background-color:var(--surface);background-image:var(--tile);box-shadow:0 -4px 4px rgba(0,0,0,.16)}
-.stk .chk{max-width:none}
-.stk .grp{display:flex;flex-direction:column;width:100%;max-width:400px;margin:0 auto}
+/* ป้ายลอย (มือถือ): ตาม Figma "Floating Tag" */
+.tagw{position:sticky;bottom:calc(24px + env(safe-area-inset-bottom) - max(40px,env(safe-area-inset-bottom)));height:0;flex:none;z-index:5;width:100%}
+.ftag{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:4px;height:24px;min-width:80px;padding:0 16px 0 12px;
+  border:1px solid #04174b;border-radius:40px;background:#04174b;color:#dce1ff;font:600 12px/16px inherit;font-family:inherit;white-space:nowrap;cursor:pointer;
+  filter:drop-shadow(0 4px 2px rgba(0,0,0,.24));opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.ftag.show{opacity:1;visibility:visible;transition:opacity .2s,visibility 0s}
+.ftag svg{width:20px;height:20px;flex:none;fill:#dce1ff}
+.ftag.bob svg{animation:bob 1.2s ease-in-out 3}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.ftag.bob svg{animation:none}.ftag{transition:none}}
+/* desktop (เมาส์): เลย์เอาต์เดิม การ์ดพอดีความสูงจอ ไม่มีป้าย */
+@media (hover:hover) and (pointer:fine){
+  .page[data-p="14"]{padding:max(clamp(16px,4.7vh,40px),env(safe-area-inset-top)) 24px calc(clamp(16px,4.7vh,40px) + env(safe-area-inset-bottom))}
+  .p14{flex:1 1 0;min-height:0;max-width:342px}
+  .p14 .cardwrap{flex:1;min-height:120px;position:relative}
+  .p14 .cardbox{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);height:100%;width:auto;max-width:100%;flex:none}
+  .p14 .chk{max-width:342px}
+  .p14 .grp{gap:8px}
+  .tagw{display:none}
+}
 .cardbox .wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--outline)}
 .chk{display:flex;align-items:center;gap:4px;width:100%;max-width:342px;cursor:pointer;font-size:14px;line-height:20px;flex:none}
 .chk input{appearance:none;-webkit-appearance:none;width:24px;height:24px;flex:none;margin:0;border:2px solid var(--primary);border-radius:4px;background:#fff;display:grid;place-content:center;cursor:pointer}
@@ -431,11 +446,11 @@ PAGES[15]=shell('',`<div class="g16"><h3 tabindex="-1" id="h15">รอม้า�
   <button class="btn p" id="retry" type="button" style="width:310px;max-width:100%">ลองใหม่อีกครั้ง</button></div>`,proj,{c:1});
 PAGES[14]=`<div class="pg p14"><h1 tabindex="-1">สวัสดีปีใหม่ 2027</h1>
   <div class="cardwrap"><div class="cardbox" id="cardbox"><div class="wait" id="cwait">กำลังสร้างการ์ด...</div></div></div>
-  ${proj}</div>
-  <div class="stk" id="stk">
   <label class="chk"><input type="checkbox" id="hide"><span>ซ่อนข้อความในจดหมายถึงตัวเองในปี 2027</span></label>
-  <div class="grp"><div class="row"><button class="btn p" id="save" type="button" disabled>${I.dl}<span>บันทึกรูปภาพ</span></button><button class="btn s" id="share" type="button">${I.share}<span>ส่งให้เพื่อน</span></button></div>
-  <button class="btn t" type="button" id="again" style="width:100%">${I.refresh}<span>เล่นอีกรอบ</span></button></div></div>`;
+  <div class="grp" id="grp"><div class="row"><button class="btn p" id="save" type="button" disabled>${I.dl}<span>บันทึกรูปภาพ</span></button><button class="btn s" id="share" type="button">${I.share}<span>ส่งให้เพื่อน</span></button></div>
+  <button class="btn t" type="button" id="again" style="width:100%">${I.refresh}<span>เล่นอีกรอบ</span></button></div>
+  ${proj}</div>
+  <div class="tagw"><button class="ftag" id="ftag" type="button" aria-label="เลื่อนลงไปที่ปุ่มบันทึกรูป"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.98957 13.6354L8.98957 4.34371C8.98957 4.1076 9.06943 3.90968 9.22916 3.74996C9.38888 3.59024 9.5868 3.51038 9.82291 3.51038C10.059 3.51038 10.2569 3.59024 10.4167 3.74996C10.5764 3.90968 10.6562 4.1076 10.6562 4.34371L10.6562 13.6354L13.0312 11.2604C13.1979 11.0937 13.3924 11.0138 13.6146 11.0208C13.8368 11.0277 14.0312 11.1076 14.1979 11.2604C14.3646 11.427 14.4514 11.625 14.4583 11.8541C14.4653 12.0833 14.3854 12.2812 14.2187 12.4479L10.4062 16.2604C10.3229 16.3437 10.2326 16.4027 10.1354 16.4375C10.0382 16.4722 9.93402 16.4895 9.82291 16.4895C9.71179 16.4895 9.60763 16.4722 9.51041 16.4375C9.41318 16.4027 9.32291 16.3437 9.23957 16.2604L5.42707 12.4479C5.26041 12.2812 5.18055 12.0833 5.18749 11.8541C5.19443 11.625 5.28124 11.427 5.44791 11.2604C5.61457 11.1076 5.80902 11.0277 6.03124 11.0208C6.25346 11.0138 6.44791 11.0937 6.61457 11.2604L8.98957 13.6354Z"/></svg><span>เลื่อนลงเพื่อบันทึกรูป</span></button></div>`;
 
 document.body.classList.toggle('nobrush',!CFG.BRUSH);
 const app=$('#app');
@@ -1114,6 +1129,21 @@ function stat(ev){
 /* นับว่าคนไปถึงหน้าไหนบ้าง (หน้าละครั้งต่อการเล่น) เพื่อดูว่าหลุดตรงไหน — ส่งแค่เลขหน้า ไม่มีคำตอบ */
 const seenP=new Set();
 function reach(p){if(p>=14||seenP.has(p))return;seenP.add(p);stat('page')}
+
+/* ป้ายลอยหน้าผลลัพธ์: โชว์เมื่อปุ่มบันทึก/ส่งยังไม่อยู่ในจอครบ (เฉพาะมือถือ — desktop ซ่อนด้วย CSS) */
+(function(){
+  const tag=$('#ftag'),row=$('#save').parentNode,pg=pageEl[14];
+  if(!tag||!window.IntersectionObserver)return;
+  let on=false;
+  function set(v){
+    if(v===on)return;on=v;
+    tag.classList.toggle('show',v);
+    tag.classList.remove('bob');
+    if(v){void tag.offsetWidth;tag.classList.add('bob')}
+  }
+  new IntersectionObserver(es=>{const e=es[es.length-1];set(e.intersectionRatio<0.99)},{root:pg,threshold:[0,0.5,0.99,1]}).observe(row);
+  tag.addEventListener('click',()=>{pg.scrollTo({top:pg.scrollHeight,behavior:reduced?'auto':'smooth'})});
+})();
 /* กดค้างที่การ์ด (≥0.5 วินาที) นับเป็น 'hold' — เป็นสัญญาณว่าคนอาจกำลังบันทึกรูปเอง (ไม่รู้ว่าบันทึกจริงไหม) */
 let holdT=null,holdLast=0;
 function holdFire(){const n=Date.now();if(n-holdLast<2000)return;holdLast=n;stat('hold')}
