@@ -76,7 +76,7 @@ h1,h2{text-wrap:balance}
 .brush::before,.btn.p::before,.btn.s::before,.opt::before,.chip::before,.field::before{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:8px;
   background:var(--bg,transparent);border:var(--bw,2px) solid var(--bc,transparent);filter:url(#brush)}
-body.nobrush .btn::before,body.nobrush .opt::before,body.nobrush .chip::before,body.nobrush .field::before{filter:none}
+body.nobrush .btn::before,body.nobrush .opt::before,body.nobrush .chip::before,body.nobrush .field::before,body.typing .btn::before,body.typing .opt::before,body.typing .chip::before,body.typing .field::before{filter:none}
 .btn{font:inherit;font-weight:600;font-size:14px;line-height:20px;min-height:40px;border-radius:8px;padding:8px 4px;position:relative;isolation:isolate;
   display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;border:0;background:none;width:100%;max-width:400px;text-align:center}
 .btn.p{--bg:#4D5C92;--bc:#4D5C92;color:#fff}
@@ -140,9 +140,11 @@ body.nobrush .btn::before,body.nobrush .opt::before,body.nobrush .chip::before,b
 .btn svg,.x svg{fill:currentColor}
 .hoofdeco{width:64px;height:64px;flex:none}
 .hoofdeco .ph{width:64px;min-height:64px;margin:0}
-.pen{position:relative;width:100%;max-width:294px;margin:0 auto}
-.pen .ph{width:100%}
-.pen .pt{position:absolute;left:calc(88/294*100%);top:calc(8/88*100%);width:calc(198/294*100%);height:calc(72/88*100%);display:flex;align-items:center;justify-content:center;text-align:center;font-size:16px;line-height:24px;font-weight:600;overflow:hidden}
+.pen{display:flex;align-items:center;width:100%;max-width:294px;margin:0 auto}
+.pen .ph{width:calc(160/591*294px);flex:none;align-self:center}
+.pen .pt{position:relative;isolation:isolate;flex:1;min-width:0;min-height:90px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:16px;line-height:24px;font-weight:600;padding:8px 12px;overflow-wrap:anywhere}
+.pen .pt::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:30px;background:#FFDBCD;border:2px solid #FFDBCD;filter:url(#brush)}
+body.nobrush .pen .pt::before,body.typing .pen .pt::before{filter:none}
 .bubble{position:relative;background:#F7C9D4;border:2px solid var(--on-surface);border-radius:16px;padding:12px 16px;font-size:14px;line-height:22px;text-align:center;font-weight:600;width:100%}
 /* ช่องกรอก / ชิป (Figma > Input, Chip) */
 .field{position:relative;width:100%;height:40px;isolation:isolate;--bg:#fff;--bc:#6F797A;--bw:1px;display:flex;align-items:center;padding:8px}
@@ -232,9 +234,11 @@ body.nobrush .btn::before,body.nobrush .opt::before,body.nobrush .chip::before,b
 .toast.on{opacity:1;transform:translateX(-50%)}
 .ov{position:fixed;inset:0;z-index:40;background:rgba(28,28,20,.86);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;color:#fff;text-align:center}
 .ov.on{display:flex}
-.ov img{max-height:68vh;max-width:86vw;border-radius:8px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.ov img{max-height:58vh;max-width:86vw;border-radius:8px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
 .ov p{font-weight:600;font-size:16px;line-height:24px}
 .ov .btn{width:auto;min-width:140px}
+.ovb{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.ovb[hidden]{display:none}
 .err{color:var(--error);font-weight:600;text-align:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){.hand{animation:none!important}.prog .h{transition:none}.cardbox canvas,.cardbox img{transition:none}}
@@ -246,8 +250,9 @@ body.nobrush .btn::before,body.nobrush .opt::before,body.nobrush .chip::before,b
 <main id="app" aria-live="off"></main>
 <div class="toast" id="toast" role="status"></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="บันทึกรูปภาพ">
-  <p>กดค้างที่รูป แล้วเลือก “บันทึกรูปภาพ”</p>
+  <p id="ovp">กดค้างที่รูป แล้วเลือก “บันทึกรูปภาพ”</p>
   <img id="ovimg" alt="การ์ดคำอวยพรของคุณ">
+  <div class="ovb" id="ovb" hidden><button class="btn p" id="ovopen" type="button">เปิดในเบราว์เซอร์</button><button class="btn s" id="ovcopy" type="button">คัดลอกลิงก์</button></div>
   <button class="btn s" id="ovclose" type="button">ปิด</button>
 </div>
 <noscript><p style="padding:24px;text-align:center">ควิซนี้ต้องเปิด JavaScript ก่อนนะ</p></noscript>
@@ -255,6 +260,13 @@ body.nobrush .btn::before,body.nobrush .opt::before,body.nobrush .chip::before,b
 <script>
 (function(){
 'use strict';
+
+/* เปิดจากแอป LINE: เด้งไปเบราว์เซอร์ปกติ (บันทึกรูป/แชร์ในเบราว์เซอร์ของ LINE ใช้ไม่ได้) */
+try{
+  if(/Line\//i.test(navigator.userAgent)&&!/[?&]openExternalBrowser=1\b/.test(location.search)){
+    const u=new URL(location.href);u.searchParams.set('openExternalBrowser','1');location.replace(u.toString());
+  }
+}catch(e){}
 
 /* ================= ตั้งค่า (แก้ตรงนี้ได้) ================= */
 const CFG = {
@@ -422,7 +434,7 @@ PAGES[8]=shell(prog(),`<h2 tabindex="-1" id="qh8">คุณอยากขอบ
 PAGES[9]=shell(prog(),`<div class="g4"><h2 tabindex="-1">ถึงเวลาส่งต่อการเดินทางให้ปี 2027 แล้ว!</h2><p class="sub">ม้าวิ่งมาถึงตรงนี้แล้ว จากนี้ให้แพะพาเดินต่อ</p></div>
   <div class="bleed">${img('p09-horse-goat',342,342)}</div>
   <button class="btn p" type="button" data-go="10">เดินต่อเลย</button>`,back()+proj);
-PAGES[10]=shell('',`<div class="pen">${img('p10-goat-pen',294,88)}<div class="pt" tabindex="-1" id="h10">ก่อนออกเดินทางอีกครั้ง<br>คุณอยากฝากอะไรถึงตัวเอง<br>ในปี 2027 สักหน่อยไหม ?</div></div>
+PAGES[10]=shell('',`<div class="pen">${img('p10-goat',160,182)}<div class="pt" tabindex="-1" id="h10">ก่อนออกเดินทางอีกครั้ง<br>คุณอยากฝากอะไรถึงตัวเอง<br>ในปี 2027 สักหน่อยไหม ?</div></div>
   <div class="g24" style="align-items:stretch;gap:24px">
     <div class="g4" style="align-items:stretch"><label for="nm" style="font-size:14px;line-height:20px;font-weight:600;display:block">ฝากข้อความในชื่อ ...</label><p class="sub" style="text-align:left" id="nmh">ชื่อที่คุณต้องการใช้บันทึกความทรงจำและรับคำอวยพร</p></div>
     <div class="field"><input id="nm" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="พิมพ์ชื่อที่คุณต้องการ" aria-describedby="nmh"><button class="x" id="nmx" type="button" aria-label="ล้างชื่อ">${I.x}</button></div>
@@ -500,6 +512,9 @@ function fit(el){
   if(bl){for(let k=0.95;k>=0.4&&over();k-=0.05)bl.style.width=Math.round(342*k)+'px'}
 }
 window.addEventListener('resize',()=>{if(cur)fit(pageEl[cur])});
+/* พิมพ์อยู่ (คีย์บอร์ดเปิด): ปิดเอฟเฟกต์ขอบพู่กันชั่วคราว กันภาพกรอบ/ปุ่มเพี้ยนบน Android บางรุ่น */
+document.addEventListener('focusin',e=>{if(e.target&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName)&&e.target.type!=='checkbox')document.body.classList.add('typing')});
+document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(!(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.type!=='checkbox'))document.body.classList.remove('typing')},100));
 const CAN_FLIP=(()=>{try{return !!(window.CSS&&CSS.supports&&CSS.supports('transform','perspective(10px) rotateY(10deg)'))}catch(e){return false}})();
 /* ให้หน้าที่พลิกมีพื้นกระดาษทึบ ไม่งั้นเนื้อหาจะลอยโปร่งใสทับกัน */
 function paperBg(){const c=getComputedStyle(document.body);return{c:c.backgroundColor,i:c.backgroundImage,s:c.backgroundSize,r:c.backgroundRepeat,p:c.backgroundPosition}}
@@ -718,7 +733,7 @@ nm.addEventListener('compositionstart',()=>composing=true);
 nm.addEventListener('compositionend',()=>{composing=false;nameFix()});
 nm.addEventListener('input',nameFix);
 nm.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!nmgo.disabled)nmgo.click()}});
-nm.addEventListener('focus',()=>setTimeout(()=>nm.scrollIntoView({block:'center',behavior:reduced?'auto':'smooth'}),300));
+nm.addEventListener('focus',()=>setTimeout(()=>nm.scrollIntoView({block:'center',behavior:'auto'}),450));
 nmx.addEventListener('click',()=>{nm.value='';nameUI();nm.focus()});
 nmgo.addEventListener('click',()=>{S.name=nm.value.trim();save();nav(11)});
 enter[10]=()=>{nm.value=S.name||'';nameUI()};
@@ -743,7 +758,7 @@ lt.addEventListener('compositionstart',()=>lcomp=true);
 lt.addEventListener('compositionend',()=>{lcomp=false;letterFix(true)});
 lt.addEventListener('input',()=>letterFix(true));
 lt.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lt.blur()}});
-lt.addEventListener('focus',()=>setTimeout(()=>lt.scrollIntoView({block:'center',behavior:reduced?'auto':'smooth'}),300));
+lt.addEventListener('focus',()=>setTimeout(()=>lt.scrollIntoView({block:'center',behavior:'auto'}),450));
 function markChip(b){$$('.chip',pageEl[11]).forEach(c=>c.classList.toggle('sel',c===b))}
 function setLetter(v,src,b){markChip(b||null);lt.value=gcut(v,CFG.LETTER_MAX);S.src=src;letterUI();lt.focus();const e=lt.value.length;try{lt.setSelectionRange(e,e)}catch(x){}}
 $('#starters').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b){S.pick=-1;setLetter(STARTERS[b.dataset.st],'starter',b)}});
@@ -1065,7 +1080,17 @@ const isIOS=/iP(hone|ad|od)/.test(UA)||(navigator.platform==='MacIntel'&&navigat
 function blobOf(cv){return new Promise((res,rej)=>{cv.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',.9)})}
 const ov=$('#ov'),ovimg=$('#ovimg');let ovUrl=null;
 $('#ovclose').addEventListener('click',()=>{ov.classList.remove('on');if(ovUrl){URL.revokeObjectURL(ovUrl);ovUrl=null}});
-$('#save').addEventListener('click',async()=>{
+
+function siteLink(){return (CFG.SITE_URL||location.href.split('#')[0]).replace(/[?#].*$/,'')}
+$('#ovopen').addEventListener('click',()=>{ // สั่งเปิด Chrome ตรง ๆ ถ้าไม่ได้ จะโหลดลิงก์ที่ขอให้ LINE เปิดนอกแอป
+  const u=new URL(siteLink()),fb=siteLink()+'?openExternalBrowser=1';
+  location.href='intent://'+u.host+u.pathname+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(fb)+';end';
+});
+$('#ovcopy').addEventListener('click',async()=>{
+  const url=siteLink();
+  try{await navigator.clipboard.writeText(url);toast('คัดลอกลิงก์แล้ว วางในเบราว์เซอร์ได้เลย')}
+  catch(e){const t=document.createElement('textarea');t.value=url;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('คัดลอกลิงก์แล้ว วางในเบราว์เซอร์ได้เลย')}catch(x){toast('คัดลอกไม่สำเร็จ')}t.remove()}
+});$('#save').addEventListener('click',async()=>{
   if(!cards)return;
   stat('save');
   const btn=$('#save');btn.disabled=true;
@@ -1079,7 +1104,11 @@ $('#save').addEventListener('click',async()=>{
     }
     if(isIOS||inApp){
       if(ovUrl)URL.revokeObjectURL(ovUrl);
-      ovUrl=URL.createObjectURL(blob);ovimg.src=ovUrl;ov.classList.add('on');return;
+      ovUrl=URL.createObjectURL(blob);ovimg.src=ovUrl;
+      const noSave=inApp&&!isIOS; // แอปบน Android: กดค้างรูปบันทึกไม่ได้ → ให้เปิดในเบราว์เซอร์ปกติ
+      $('#ovp').textContent=noSave?'เบราว์เซอร์ในแอปนี้บันทึกรูปไม่ได้ เปิดในเบราว์เซอร์ปกติ แล้วกดบันทึกอีกครั้งนะ':'กดค้างที่รูป แล้วเลือก “บันทึกรูปภาพ”';
+      $('#ovb').hidden=!noSave;
+      ov.classList.add('on');return;
     }
     const url=URL.createObjectURL(blob);
     const a=document.createElement('a');a.href=url;a.download='happy-new-year-2027.jpg';document.body.appendChild(a);a.click();a.remove();
@@ -1090,7 +1119,7 @@ $('#save').addEventListener('click',async()=>{
 });
 $('#share').addEventListener('click',async()=>{
   stat('share');
-  const url=CFG.SITE_URL||location.href.split('#')[0];
+  const url=(CFG.SITE_URL||location.href.split('#')[0]).replace(/[?#].*$/,'')+'?openExternalBrowser=1'; // ลิงก์ที่เพื่อนกดจาก LINE จะเปิดในเบราว์เซอร์ปกติ
   try{
     if(navigator.share){await navigator.share({title:SITE_NAME,text:CAPTION,url});return}
   }catch(e){if(e&&e.name==='AbortError')return}
