@@ -100,6 +100,10 @@ body.nobrush .btn::before,body.nobrush .opt::before,body.nobrush .chip::before,b
 
 /* choices (Figma > Card Choice) */
 .page.tight .opt{padding-top:4px;padding-bottom:4px;min-height:36px}
+.page.tiny .opt{padding:3px 12px;min-height:30px}
+.page.tiny .opt b,.page.tiny .opt span{font-size:13px;line-height:17px}
+.page.tiny .opts{gap:5px!important}
+.page.tiny h2{font-size:18px;line-height:26px}
 .page.tight .pg{gap:4px}
 .page.tight .g16,.page.tight .g24{gap:8px!important}
 .page.tight .chips{gap:4px}
@@ -286,9 +290,10 @@ const ROUTE=[ // [ช่วง][กลุ่ม]
 const THANK=[
  {t:'การงาน / การเรียน / โปรเจกต์',s:'ขอบคุณที่ตั้งใจและไม่ยอมแพ้ แม้จะมีวันที่ยาก',m:'ขอบคุณที่พยายาม'},
  {t:'สุขภาพกาย สุขภาพใจ',s:'ขอบคุณที่หันกลับมาดูแลตัวเอง และรู้จักพักเมื่อเหนื่อย',m:'ขอบคุณที่รักตัวเอง'},
- {t:'การเงินและการใช้ชีวิต',s:'ขอบคุณที่ค่อย ๆ จัดการทุกอย่างและพาตัวเองผ่านมาได้',m:'ขอบคุณที่จัดการชีวิตได้ดี'},
+ {t:'การเงิน / การออม / การลงทุน',s:'ขอบคุณที่บริหารเงิน เก็บออม และดูแลค่าใช้จ่ายได้ดี',m:'ขอบคุณที่จัดการเงินได้ดี'},
  {t:'ความสัมพันธ์ และคนรอบข้าง',s:'ขอบคุณที่รักษาคนสำคัญ และกล้าปล่อยมือจากสิ่งที่ไม่ดี',m:'ขอบคุณที่ถนอมความสัมพันธ์'},
- {t:'ตัวตน และการเติบโต',s:'ขอบคุณที่กล้าลอง กล้าตัดสินใจ และรู้จักตัวเองมากขึ้น',m:'ขอบคุณที่กล้าเติบโต'}
+ {t:'ตัวตน และการเติบโต',s:'ขอบคุณที่กล้าลอง กล้าตัดสินใจ และรู้จักตัวเองมากขึ้น',m:'ขอบคุณที่กล้าเติบโต'},
+ {t:'การได้ใช้ชีวิตในแบบของตัวเอง',s:'ขอบคุณที่ใช้ชีวิตอย่างมีความสุข และได้ทำสิ่งที่รัก',m:'ขอบคุณที่ใช้ชีวิตเต็มที่'}
 ];
 const STARTERS=['ขอให้','ปีนี้จะ','อย่าลืม','ไม่ว่าจะเกิดอะไรขึ้น','ฉันอยากลอง'];
 const AUTOS=['ขอให้เดินต่อไปอย่างมีความสุขในทุกวัน','ปีนี้จะกล้าพูดว่าไม่ เมื่อไม่ไหว','อย่าลืมดูแลตัวเองด้วยนะ','ไม่ว่าจะเกิดอะไรขึ้น ฉันจะให้โอกาสตัวเองเสมอ','ฉันอยากลองเดินทางคนเดียว'];
@@ -457,7 +462,7 @@ function fit(el){
   if(!el)return;
   const mid=el.querySelector('.mid');if(!mid)return;
   const bl=el.querySelector('.bleed'),op=el.querySelector('.opts');
-  el.classList.remove('tight');mid.style.paddingTop=mid.style.paddingBottom=mid.style.gap='';
+  el.classList.remove('tight','tiny');mid.style.paddingTop=mid.style.paddingBottom=mid.style.gap='';
   if(bl)bl.style.width='';if(op)op.style.gap='';
   const over=()=>el.scrollHeight-el.clientHeight>1;
   if(!over())return;
@@ -466,6 +471,7 @@ function fit(el){
   if(!over())return;
   if(op){op.style.gap='8px';if(!over())return}
   el.classList.add('tight');if(!over())return;
+  if(op){el.classList.add('tiny');if(!over())return}
   if(bl){for(let k=0.95;k>=0.4&&over();k-=0.05)bl.style.width=Math.round(342*k)+'px'}
 }
 window.addEventListener('resize',()=>{if(cur)fit(pageEl[cur])});
