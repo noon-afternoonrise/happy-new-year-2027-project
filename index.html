@@ -1073,7 +1073,7 @@ $('#save').addEventListener('click',async()=>{
     const cv=$('#hide').checked?cards.hide:cards.show;
     const blob=cv._blob||await blobOf(cv);
     const file=new File([blob],'happy-new-year-2027.jpg',{type:'image/jpeg'});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){
+    if(isIOS&&navigator.canShare&&navigator.canShare({files:[file]})){ // iOS: เมนูแชร์มี 'บันทึกรูปภาพ' ส่วน Android/desktop ดาวน์โหลดตรง (เมนูแชร์ไม่มีปุ่มบันทึกลงเครื่อง)
       try{await navigator.share({files:[file],title:SITE_NAME});return}
       catch(e){if(e&&e.name==='AbortError')return}
     }
