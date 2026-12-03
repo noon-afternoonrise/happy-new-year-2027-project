@@ -173,8 +173,12 @@ body.nobrush .pen .pt::before,body.typing .pen .pt::before{filter:none}
 .fr{position:absolute;inset:0;opacity:0}.fr.on{opacity:1}
 .fr .ph{height:100%}.fr .ph.has{height:auto}
 .stage .base{visibility:hidden;width:100%;pointer-events:none}
-.nm{position:absolute;left:50%;top:var(--ny,60%);transform:translate(-50%,-50%);width:50%;text-align:center;font-weight:700;font-size:18px;line-height:24px;color:var(--on-tert-c);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nm small{display:block;font-size:12px;line-height:16px;font-weight:600}
+/* หน้า 13 โหลด: ตาม Figma "13 Loading Long Name" กลุ่มรูป 342×374 ขนาดคงที่ อยู่กึ่งกลางจอแล้วสูงขึ้น 16 */
+.page[data-p="13"]{overflow-x:clip}
+#stg13{position:absolute;left:50%;top:calc(50% - 203px);transform:translateX(-50%);width:342px;max-width:none;margin:0}
+.nm{position:absolute;left:50%;top:115px;transform:translateX(-50%);width:200px;text-align:center;font-weight:600;font-size:16px;line-height:24px;color:#1c1c14}
+#nm13t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:anywhere;word-break:normal}
+.nm small{display:block;font-size:14px;line-height:20px;font-weight:400}
 
 /* clock */
 .clock{position:relative;width:100%;max-width:342px;aspect-ratio:342/240;margin:0 auto}
@@ -793,8 +797,7 @@ enter[13]=()=>{ startLoad() };
 leave[13]=()=>{loadTok++;clearInterval(loadT)};
 function startLoad(){
   const tok=++loadTok;
-  const nmEl=$('#nm13');nmEl.style.setProperty('--ny',CFG.NAME_Y);
-  $('#nm13t').textContent=playerName();
+    $('#nm13t').textContent=playerName();
   clearInterval(loadT);
   const stg=$('#stg13');
   if(reduced)$$('.fr',stg).forEach((f,j)=>f.classList.toggle('on',j===4));
