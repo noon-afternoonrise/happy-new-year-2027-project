@@ -29,7 +29,14 @@ comes with a warm wish as a gift before the new year starts.
 ### Design process
 Designed in Figma. AI was used to help refine the content and logic, write the spec, and build the code.
 
+### What I learned
+- A screen design isn't a working product yet. Turning Figma frames into something people can actually use meant deciding what happens when someone taps, types, scrolls, waits, or makes a mistake.
+- The more precisely I could describe things, the fewer rounds the code needed. Exact sizes, spacing, states and behavior meant the first build was usually close. Vague notes meant going back and forth.
+- I had forgotten many interactions. When the screens felt finished, I hadn't thought through things like the keyboard opening, very long names, saving an image in different browsers, or what happens after pressing Back.
+- Testing on real devices showed what mockups couldn't. Phones, in-app browsers (like LINE's) and system font settings behaved differently from my Figma frames, and I only saw the problems by playing it myself.
+- Design for many screen sizes, and test on real phones early. At first I only had an index.html that I could check in a desktop browser, resizing the window and using inspect mode. It looked fine there. But on real phones, small screens, tall screens and large system font settings still broke things I thought I had covered.
+
 ### Credits
 Designed and built by Noon, Natnicha Daengvirul
-- Instagran : @at_noon (https://instagram.com/at_noon)
+- Instagram : @at_noon (https://instagram.com/at_noon)
 - LinkedIn : linkedin.com/in/natnicha-daengvirul-87609a125
